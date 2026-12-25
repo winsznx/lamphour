@@ -2,7 +2,7 @@
 
 In Lagos the grid goes off most nights, and a household buying an inverter and batteries has nothing but the installer's word for how long the lights will last. Lamphour reads the rating labels on your appliances and the quote you were sent, then shows the battery hour by hour for tonight and the clock time it runs out. It tells you what to switch off to reach morning, whether the inverter can start the fridge, and how fast the panels refill the battery.
 
-Live: LIVE_URL
+Live: https://lamphour-ivory.vercel.app
 
 ![The night for the sample flat: lights out at 04:50, with the battery charge for every hour the grid is off](docs/night.png)
 
