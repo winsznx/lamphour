@@ -12,11 +12,13 @@ export type LabelField = (typeof LABEL_NUMBER_FIELDS)[number] | "isInverterCompr
 export type QuoteField = (typeof QUOTE_NUMBER_FIELDS)[number] | "batteryChemistry";
 
 export type ReadStatus = "reading" | "read" | "no-label" | "unreadable" | "offline" | "manual";
+export type ReadFailure = "offline" | "rate-limited" | "too-large" | "unsupported" | "model-unavailable" | "bad-request";
 
 export interface AuditAppliance {
   id: string;
   photoId: string | null;
   status: ReadStatus;
+  error?: ReadFailure | null;
   read: LabelRead | null;
   type: ApplianceType;
   name: string;
@@ -38,6 +40,7 @@ export interface AuditQuote {
   id: string;
   origin: QuoteOrigin;
   status: "reading" | "read" | "not-a-quote" | "unreadable" | "offline" | "manual";
+  error?: ReadFailure | null;
   read: QuoteRead | null;
   review: Partial<Record<QuoteField, FieldReview>>;
   manual: Partial<SystemQuote>;
