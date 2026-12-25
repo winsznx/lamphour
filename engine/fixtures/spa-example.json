@@ -1,0 +1,26 @@
+{
+  "source": {
+    "document": "Reda and Andreas, Solar Position Algorithm for Solar Radiation Applications, NREL/TP-560-34302, revised January 2008, Appendix A.5 and Table A5.1",
+    "url": "https://web.archive.org/web/2020/https://www.nrel.gov/docs/fy08osti/34302.pdf",
+    "retrieved": "2026-12-25"
+  },
+  "inputs": {
+    "localStandardTime": "2003-10-17T12:30:30",
+    "timeZoneHours": -7,
+    "utc": "2003-10-17T19:30:30Z",
+    "latitude": 39.742476,
+    "longitude": -105.1786,
+    "pressureMbar": 820,
+    "temperatureC": 11,
+    "surfaceSlope": 30,
+    "surfaceAzimuthRotationFromSouth": -10
+  },
+  "published": {
+    "topocentricZenith": 50.11162,
+    "topocentricAzimuth": 194.34024,
+    "incidenceAngle": 25.187,
+    "declination": -9.31434,
+    "equationOfTimeMinutes": 14.641503
+  },
+  "notes": "The SPA's surface azimuth rotation is measured from south, negative to the east, so the panel faces 170 degrees clockwise from north. The engine uses the shorter NOAA equations, so the check allows a few hundredths of a degree."
+}
