@@ -73,7 +73,7 @@ export const copy = {
       privacy: "Privacy",
       docs: "Docs",
       repo: "Source code",
-      solarCredit: "Solar data: PVGIS, European Commission Joint Research Centre",
+      solarCredit: "Sun data: NASA Langley Research Center POWER Project",
     },
   },
 
@@ -143,7 +143,6 @@ export const copy = {
       enterCoordinates: "Enter latitude and longitude",
       latitude: "Latitude",
       longitude: "Longitude",
-      outsideCoverage: "Sun data covers Africa, Europe and Asia. You'll still get tonight, without the refill.",
       locationDenied: "Location is off for this site. Choose a city instead.",
     },
   },
@@ -278,7 +277,6 @@ export const copy = {
       noPanels: (hours: string) => `With the grid on, the charger refills it in about ${hours} hours.`,
       noPanelsNoCharger: "The quote has no panels and no charger rating, so the refill can't be worked out.",
       sunMissing: "Sun data didn't load.",
-      outsideCoverage: "Sun data covers Africa, Europe and Asia, so there's no refill for this place.",
       curve: "Panel output by hour",
     },
 

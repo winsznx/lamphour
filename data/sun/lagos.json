@@ -1,0 +1,2421 @@
+{
+ "source": {
+  "name": "POWER Hourly API",
+  "version": "v2.10.6",
+  "accessed": "2026-12-25",
+  "years": {
+   "start": 2021,
+   "end": 2025
+  }
+ },
+ "geometry": {
+  "latitude": 6.5,
+  "longitude": 3.4,
+  "tilt": 10,
+  "azimuthOffset": 0,
+  "albedo": 0.2,
+  "utcOffsetMinutes": 60
+ },
+ "months": [
+  {
+   "month": 1,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 35.7,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 193.7,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 386.7,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 537.8,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 653.2,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 703.4,
+     "airTemperature": 29
+    },
+    {
+     "poa": 686.3,
+     "airTemperature": 29.5
+    },
+    {
+     "poa": 648.5,
+     "airTemperature": 29.7
+    },
+    {
+     "poa": 542.4,
+     "airTemperature": 29.6
+    },
+    {
+     "poa": 362.4,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 171,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 24.4,
+     "airTemperature": 27.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 23.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 23.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 22.7
+    },
+    {
+     "poa": 40.7,
+     "airTemperature": 22.5
+    },
+    {
+     "poa": 198.6,
+     "airTemperature": 23.1
+    },
+    {
+     "poa": 348.1,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 536.9,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 558.4,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 509.1,
+     "airTemperature": 28.5
+    },
+    {
+     "poa": 591.7,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 472.2,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 330.2,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 248.9,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 107.2,
+     "airTemperature": 28.8
+    },
+    {
+     "poa": 17,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    }
+   ],
+   "days": 154
+  },
+  {
+   "month": 2,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 32.9,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 172.6,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 349.3,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 483,
+     "airTemperature": 28.5
+    },
+    {
+     "poa": 581.6,
+     "airTemperature": 29.2
+    },
+    {
+     "poa": 632.8,
+     "airTemperature": 29.8
+    },
+    {
+     "poa": 615,
+     "airTemperature": 30.2
+    },
+    {
+     "poa": 574.9,
+     "airTemperature": 30.3
+    },
+    {
+     "poa": 500.7,
+     "airTemperature": 30.2
+    },
+    {
+     "poa": 340,
+     "airTemperature": 29.8
+    },
+    {
+     "poa": 168.6,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 32.2,
+     "airTemperature": 28.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 31.9,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 125.6,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 233.4,
+     "airTemperature": 28.1
+    },
+    {
+     "poa": 371.3,
+     "airTemperature": 28.7
+    },
+    {
+     "poa": 422.5,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 406.7,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 418.5,
+     "airTemperature": 29.6
+    },
+    {
+     "poa": 367.6,
+     "airTemperature": 29.6
+    },
+    {
+     "poa": 340.1,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 227.8,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 131.2,
+     "airTemperature": 28.7
+    },
+    {
+     "poa": 36.6,
+     "airTemperature": 27.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    }
+   ],
+   "days": 141
+  },
+  {
+   "month": 3,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 51.2,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 192.3,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 357.9,
+     "airTemperature": 28.4
+    },
+    {
+     "poa": 467,
+     "airTemperature": 29
+    },
+    {
+     "poa": 565.8,
+     "airTemperature": 29.5
+    },
+    {
+     "poa": 596.4,
+     "airTemperature": 29.9
+    },
+    {
+     "poa": 599.2,
+     "airTemperature": 30
+    },
+    {
+     "poa": 562.2,
+     "airTemperature": 30
+    },
+    {
+     "poa": 460.6,
+     "airTemperature": 29.8
+    },
+    {
+     "poa": 320,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 164,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 34,
+     "airTemperature": 28.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 58,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 169,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 312.3,
+     "airTemperature": 28.1
+    },
+    {
+     "poa": 412.9,
+     "airTemperature": 28.6
+    },
+    {
+     "poa": 449.4,
+     "airTemperature": 29.2
+    },
+    {
+     "poa": 438.4,
+     "airTemperature": 29.7
+    },
+    {
+     "poa": 332.8,
+     "airTemperature": 29.9
+    },
+    {
+     "poa": 217.5,
+     "airTemperature": 30
+    },
+    {
+     "poa": 238.7,
+     "airTemperature": 29.9
+    },
+    {
+     "poa": 168.7,
+     "airTemperature": 29.5
+    },
+    {
+     "poa": 93.9,
+     "airTemperature": 29
+    },
+    {
+     "poa": 22.9,
+     "airTemperature": 28.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.9
+    }
+   ],
+   "days": 155
+  },
+  {
+   "month": 4,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 71.2,
+     "airTemperature": 27
+    },
+    {
+     "poa": 213.8,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 364.2,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 458.2,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 551.6,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 581.8,
+     "airTemperature": 29.6
+    },
+    {
+     "poa": 594.5,
+     "airTemperature": 29.7
+    },
+    {
+     "poa": 542.7,
+     "airTemperature": 29.6
+    },
+    {
+     "poa": 438.9,
+     "airTemperature": 29.5
+    },
+    {
+     "poa": 309,
+     "airTemperature": 29.2
+    },
+    {
+     "poa": 155.7,
+     "airTemperature": 28.8
+    },
+    {
+     "poa": 31.3,
+     "airTemperature": 28.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 16.1,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 35.8,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 48.8,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 103.4,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 169.8,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 255.6,
+     "airTemperature": 29.8
+    },
+    {
+     "poa": 311.2,
+     "airTemperature": 29.9
+    },
+    {
+     "poa": 361.6,
+     "airTemperature": 30
+    },
+    {
+     "poa": 342.5,
+     "airTemperature": 29.8
+    },
+    {
+     "poa": 320.2,
+     "airTemperature": 29.5
+    },
+    {
+     "poa": 173.8,
+     "airTemperature": 29
+    },
+    {
+     "poa": 38.1,
+     "airTemperature": 28.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.9
+    }
+   ],
+   "days": 150
+  },
+  {
+   "month": 5,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 85.8,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 231.2,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 384.8,
+     "airTemperature": 28.2
+    },
+    {
+     "poa": 467.5,
+     "airTemperature": 28.7
+    },
+    {
+     "poa": 529.6,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 544,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 543,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 505.6,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 403.1,
+     "airTemperature": 29.2
+    },
+    {
+     "poa": 287.3,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 143.5,
+     "airTemperature": 28.5
+    },
+    {
+     "poa": 30.1,
+     "airTemperature": 27.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.9
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 48.4,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 120.4,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 96.1,
+     "airTemperature": 28.4
+    },
+    {
+     "poa": 175,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 199.9,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 227.8,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 241.9,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 249.5,
+     "airTemperature": 29
+    },
+    {
+     "poa": 264,
+     "airTemperature": 28.7
+    },
+    {
+     "poa": 214.3,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 90,
+     "airTemperature": 27.9
+    },
+    {
+     "poa": 22,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    }
+   ],
+   "days": 155
+  },
+  {
+   "month": 6,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 64,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 178.7,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 288.2,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 361.6,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 419.9,
+     "airTemperature": 28
+    },
+    {
+     "poa": 433.2,
+     "airTemperature": 28.2
+    },
+    {
+     "poa": 441.9,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 404.9,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 337.1,
+     "airTemperature": 28.1
+    },
+    {
+     "poa": 246.3,
+     "airTemperature": 27.8
+    },
+    {
+     "poa": 132.3,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 33.4,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.8
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 12,
+     "airTemperature": 25
+    },
+    {
+     "poa": 60.8,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 95,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 87.2,
+     "airTemperature": 27
+    },
+    {
+     "poa": 70.4,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 111.7,
+     "airTemperature": 27.9
+    },
+    {
+     "poa": 219.6,
+     "airTemperature": 27.9
+    },
+    {
+     "poa": 248.9,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 290,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 197.6,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 106.8,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 31.2,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    }
+   ],
+   "days": 150
+  },
+  {
+   "month": 7,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.2
+    },
+    {
+     "poa": 51.8,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 155.5,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 248.6,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 327.8,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 375.4,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 401.9,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 403.6,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 375.2,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 312.4,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 225.1,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 130.1,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 35.5,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.6
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.9
+    },
+    {
+     "poa": 50.4,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 125.5,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 143.5,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 229.8,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 237.1,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 251.5,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 92.5,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 121.9,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 132,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 103.3,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 63.5,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 23.8,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.9
+    }
+   ],
+   "days": 155
+  },
+  {
+   "month": 8,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 24.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24
+    },
+    {
+     "poa": 0,
+     "airTemperature": 23.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 23.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 23.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 23.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 23.8
+    },
+    {
+     "poa": 52.7,
+     "airTemperature": 24.4
+    },
+    {
+     "poa": 160.4,
+     "airTemperature": 25
+    },
+    {
+     "poa": 266.4,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 342.8,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 406.4,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 441.4,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 438.7,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 395.2,
+     "airTemperature": 27.3
+    },
+    {
+     "poa": 324,
+     "airTemperature": 27
+    },
+    {
+     "poa": 233.6,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 128.9,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 30,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.2
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 24.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24
+    },
+    {
+     "poa": 50.5,
+     "airTemperature": 24.6
+    },
+    {
+     "poa": 132,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 202.7,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 316.6,
+     "airTemperature": 26
+    },
+    {
+     "poa": 345.2,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 309.5,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 255.2,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 195.6,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 96.5,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 37.1,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 65.4,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 21.1,
+     "airTemperature": 25.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    }
+   ],
+   "days": 155
+  },
+  {
+   "month": 9,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 24.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.3
+    },
+    {
+     "poa": 60.6,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 183.3,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 295,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 372.2,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 429.8,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 468.9,
+     "airTemperature": 27.6
+    },
+    {
+     "poa": 472.6,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 431.1,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 364.3,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 256.9,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 124.8,
+     "airTemperature": 26.6
+    },
+    {
+     "poa": 19.6,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.7
+    },
+    {
+     "poa": 32.6,
+     "airTemperature": 25
+    },
+    {
+     "poa": 75.7,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 111.2,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 96.8,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 154.9,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 227,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 302.3,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 367.8,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 287.9,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 134.1,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 73.2,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 11.1,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    }
+   ],
+   "days": 150
+  },
+  {
+   "month": 10,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25
+    },
+    {
+     "poa": 87.3,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 238.6,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 374.6,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 462.9,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 537.3,
+     "airTemperature": 28
+    },
+    {
+     "poa": 563.4,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 554.4,
+     "airTemperature": 28.4
+    },
+    {
+     "poa": 489.1,
+     "airTemperature": 28.4
+    },
+    {
+     "poa": 387.4,
+     "airTemperature": 28.1
+    },
+    {
+     "poa": 258.1,
+     "airTemperature": 27.8
+    },
+    {
+     "poa": 102.4,
+     "airTemperature": 27.4
+    },
+    {
+     "poa": 5.8,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.2
+    },
+    {
+     "poa": 66.7,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 166.7,
+     "airTemperature": 26
+    },
+    {
+     "poa": 291,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 360.2,
+     "airTemperature": 27
+    },
+    {
+     "poa": 427.3,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 399.4,
+     "airTemperature": 27.8
+    },
+    {
+     "poa": 220.5,
+     "airTemperature": 27.8
+    },
+    {
+     "poa": 168.6,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 105.1,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 76,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 39.1,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 5.7,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    }
+   ],
+   "days": 155
+  },
+  {
+   "month": 11,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 26
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 95.5,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 280.8,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 458.8,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 564.5,
+     "airTemperature": 28
+    },
+    {
+     "poa": 657,
+     "airTemperature": 28.6
+    },
+    {
+     "poa": 676.9,
+     "airTemperature": 29
+    },
+    {
+     "poa": 666,
+     "airTemperature": 29.2
+    },
+    {
+     "poa": 588.1,
+     "airTemperature": 29.2
+    },
+    {
+     "poa": 451.4,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 286.2,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 101.2,
+     "airTemperature": 28.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.3
+    },
+    {
+     "poa": 94.7,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 251.6,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 339.6,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 319.3,
+     "airTemperature": 27.9
+    },
+    {
+     "poa": 291.8,
+     "airTemperature": 28.6
+    },
+    {
+     "poa": 546.2,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 554.4,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 532.9,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 433.9,
+     "airTemperature": 29.2
+    },
+    {
+     "poa": 290.1,
+     "airTemperature": 28.8
+    },
+    {
+     "poa": 99,
+     "airTemperature": 28.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26
+    }
+   ],
+   "days": 150
+  },
+  {
+   "month": 12,
+   "typical": [
+    {
+     "poa": 0,
+     "airTemperature": 25.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.4
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 24.2
+    },
+    {
+     "poa": 62.5,
+     "airTemperature": 24.4
+    },
+    {
+     "poa": 240.4,
+     "airTemperature": 25.1
+    },
+    {
+     "poa": 429.3,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 573.7,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 675.1,
+     "airTemperature": 28.1
+    },
+    {
+     "poa": 715.4,
+     "airTemperature": 28.8
+    },
+    {
+     "poa": 702.9,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 644,
+     "airTemperature": 29.5
+    },
+    {
+     "poa": 509.4,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 328.9,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 130,
+     "airTemperature": 28.9
+    },
+    {
+     "poa": 9.7,
+     "airTemperature": 27.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.8
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.2
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26
+    }
+   ],
+   "poor": [
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.6
+    },
+    {
+     "poa": 0,
+     "airTemperature": 25.5
+    },
+    {
+     "poa": 55.5,
+     "airTemperature": 26
+    },
+    {
+     "poa": 213.5,
+     "airTemperature": 27.2
+    },
+    {
+     "poa": 453,
+     "airTemperature": 28.1
+    },
+    {
+     "poa": 527.1,
+     "airTemperature": 28.7
+    },
+    {
+     "poa": 515.8,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 475.6,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 598,
+     "airTemperature": 29.4
+    },
+    {
+     "poa": 407.6,
+     "airTemperature": 29.3
+    },
+    {
+     "poa": 314.2,
+     "airTemperature": 29.1
+    },
+    {
+     "poa": 210.9,
+     "airTemperature": 28.8
+    },
+    {
+     "poa": 88.8,
+     "airTemperature": 28.3
+    },
+    {
+     "poa": 15,
+     "airTemperature": 27.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 27.1
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.9
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.7
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.5
+    },
+    {
+     "poa": 0,
+     "airTemperature": 26.3
+    }
+   ],
+   "days": 155
+  }
+ ]
+}
