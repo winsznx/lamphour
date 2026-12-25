@@ -8,7 +8,7 @@ import { CHEMISTRIES, type Chemistry, type SystemQuote } from "@/engine/types";
 import { MAX_QUOTES, newId, toSystemQuote, type Audit, type AuditQuote, type QuoteOrigin, type ReadFailure } from "@/lib/audit";
 import type { AuditChange } from "@/lib/audit-store";
 import { number } from "@/lib/format";
-import { failureText, keepPhoto, quotePdfRequest, readQuoteRequest } from "@/lib/read-client";
+import { failureText, keepPhoto, photoFailureReason, quotePdfRequest, readQuoteRequest } from "@/lib/read-client";
 import type { QuoteRequest } from "@/lib/schemas";
 
 type Mode = "idle" | "paste" | "manual";
@@ -175,10 +175,7 @@ export function QuoteStep({ audit, onChange }: { audit: Audit; onChange: AuditCh
     add(quote);
     const request = keepPhoto(file, photoId).then(
       (p): QuoteRequest => ({ kind: "image", photoId, mediaType: "image/jpeg", data: p.base64, width: p.width, height: p.height }),
-      (error: unknown) => {
-        console.warn("photo not prepared", error instanceof Error ? error.name : error);
-        return { kind: "error" as const, error: "unsupported" as const };
-      },
+      (error: unknown) => ({ kind: "error" as const, error: photoFailureReason(error) }),
     );
     void readInto(onChange, quote.id, request);
   };

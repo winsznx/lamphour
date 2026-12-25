@@ -12,7 +12,7 @@ import { defaultRuns, newId, toEngineAppliance, type Audit, type AuditAppliance 
 import type { AuditChange } from "@/lib/audit-store";
 import { fileToBase64 } from "@/lib/images";
 import { watts } from "@/lib/format";
-import { failureText, keepPhoto, readLabelPhoto, type PhotoReady, type ReadFailure } from "@/lib/read-client";
+import { failureText, keepPhoto, photoFailureReason, readLabelPhoto, type PhotoReady, type ReadFailure } from "@/lib/read-client";
 import { loadPhoto } from "@/lib/storage";
 
 function patch(onChange: AuditChange, id: string, change: Partial<AuditAppliance>): void {
@@ -162,10 +162,7 @@ export function AppliancesStep({ audit, onChange }: { audit: Audit; onChange: Au
       onChange((a) => ({ ...a, appliances: [...a.appliances, appliance], plan: null }));
       keepPhoto(file, photoId).then(
         (photo) => read(onChange, id, photo),
-        (error: unknown) => {
-          console.warn("photo not prepared", error instanceof Error ? error.name : error);
-          patch(onChange, id, { status: "unreadable", error: "unsupported" });
-        },
+        (error: unknown) => patch(onChange, id, { status: "unreadable", error: photoFailureReason(error) }),
       );
     }
   };

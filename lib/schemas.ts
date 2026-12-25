@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { APPLIANCE_TYPES, CHEMISTRIES } from "@/engine/types";
+import { READ_ERRORS } from "./read-errors";
 
 /** [left, top, right, bottom] in pixels of the image the model read. */
 export const boxSchema = z.tuple([z.number(), z.number(), z.number(), z.number()]);
@@ -75,14 +76,14 @@ export type QuoteRead = z.infer<typeof quoteReadSchema>;
 export const labelResultSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("label"), label: labelReadSchema, model: z.string(), dropped: z.array(z.string()) }),
   z.object({ kind: z.literal("no-label") }),
-  z.object({ kind: z.literal("error"), error: z.enum(["rate-limited", "too-large", "unsupported", "model-unavailable", "bad-request"]) }),
+  z.object({ kind: z.literal("error"), error: z.enum(READ_ERRORS) }),
 ]);
 export type LabelResult = z.infer<typeof labelResultSchema>;
 
 export const quoteResultSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("quote"), quote: quoteReadSchema, model: z.string(), dropped: z.array(z.string()) }),
   z.object({ kind: z.literal("not-a-quote") }),
-  z.object({ kind: z.literal("error"), error: z.enum(["rate-limited", "too-large", "unsupported", "model-unavailable", "bad-request"]) }),
+  z.object({ kind: z.literal("error"), error: z.enum(READ_ERRORS) }),
 ]);
 export type QuoteResult = z.infer<typeof quoteResultSchema>;
 

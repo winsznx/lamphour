@@ -13,9 +13,9 @@ import {
   type InputKind,
 } from "./extraction";
 import { LABEL_MODEL, MODELS, QUOTE_MODEL, UNSURE_MODEL, type ModelId } from "./models";
+import { classifyApiError, type ReadError } from "./read-errors";
 import type { LabelResult, QuoteResult } from "./schemas";
 
-type ReadError = Extract<LabelResult, { kind: "error" }>["error"];
 
 let client: OpenAI | null = null;
 function openai(): OpenAI {
@@ -31,8 +31,12 @@ export class ReadFailure extends Error {
 
 function classify(error: unknown): ReadFailure {
   if (error instanceof ReadFailure) return error;
-  if (error instanceof OpenAI.RateLimitError) return new ReadFailure("rate-limited");
-  if (error instanceof OpenAI.BadRequestError) return new ReadFailure("unsupported");
+  if (error instanceof OpenAI.APIConnectionError) return new ReadFailure("model-unavailable");
+  if (error instanceof OpenAI.APIError) {
+    return new ReadFailure(classifyApiError({ status: error.status, code: error.code, message: error.message }));
+  }
+  if (error instanceof OpenAI.OpenAIError) return new ReadFailure("not-configured");
+  if (error instanceof Error && error.name === "ZodError") return new ReadFailure("bad-answer");
   return new ReadFailure("model-unavailable");
 }
 
@@ -46,8 +50,15 @@ async function parse<T extends z.ZodType>(model: ModelId, system: string, conten
     max_output_tokens: 16_000,
     store: false,
   });
-  if (response.status !== "completed" || response.output_parsed === null) throw new ReadFailure("model-unavailable");
-  return schema.parse(response.output_parsed);
+  if (response.status === "incomplete") {
+    throw new ReadFailure(response.incomplete_details?.reason === "content_filter" ? "refused" : "incomplete");
+  }
+  const refused = response.output.some((item) => item.type === "message" && item.content.some((part) => part.type === "refusal"));
+  if (refused) throw new ReadFailure("refused");
+  if (response.status !== "completed" || response.output_parsed === null) throw new ReadFailure("bad-answer");
+  const checked = schema.safeParse(response.output_parsed);
+  if (!checked.success) throw new ReadFailure("bad-answer");
+  return checked.data;
 }
 
 function imageBlock(mediaType: "image/jpeg" | "image/png" | "image/webp", data: string): ResponseInputContent {

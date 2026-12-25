@@ -1,6 +1,7 @@
 import type { SunData } from "./nasa-power";
 import { LABEL_NUMBER_FIELDS, QUOTE_NUMBER_FIELDS, type LabelRead, type QuoteRead } from "./schemas";
 import type { Appliance, ApplianceType, Chemistry, NightInput, SwitchOff, SystemQuote } from "@/engine/types";
+import type { ReadError } from "./read-errors";
 
 export type ReviewValue = number | boolean | Chemistry;
 export interface FieldReview {
@@ -12,7 +13,8 @@ export type LabelField = (typeof LABEL_NUMBER_FIELDS)[number] | "isInverterCompr
 export type QuoteField = (typeof QUOTE_NUMBER_FIELDS)[number] | "batteryChemistry";
 
 export type ReadStatus = "reading" | "read" | "no-label" | "unreadable" | "offline" | "manual";
-export type ReadFailure = "offline" | "rate-limited" | "too-large" | "unsupported" | "model-unavailable" | "bad-request";
+/** Every way a read can fail, as the person sees it: the server's reasons plus the two that happen on the phone. */
+export type ReadFailure = ReadError | "offline" | "storage-failed";
 
 export interface AuditAppliance {
   id: string;

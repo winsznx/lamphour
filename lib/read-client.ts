@@ -29,7 +29,7 @@ async function post<T>(url: string, body: unknown, parse: (json: unknown) => T |
     console.warn("read response not json", error instanceof Error ? error.name : error);
     return null;
   });
-  return parse(json) ?? { kind: "error", error: "model-unavailable" };
+  return parse(json) ?? { kind: "error", error: response.status === 429 ? "rate-limited" : "model-unavailable" };
 }
 
 export interface PhotoReady {
@@ -39,10 +39,31 @@ export interface PhotoReady {
   height: number;
 }
 
+export class PhotoFailure extends Error {
+  constructor(readonly reason: "unsupported-file" | "storage-failed") {
+    super(reason);
+  }
+}
+
+export function photoFailureReason(error: unknown): ReadFailure {
+  return error instanceof PhotoFailure ? error.reason : "storage-failed";
+}
+
 /** Shrinks the photo to what the model reads and keeps it on this device for the crops. */
 export async function keepPhoto(file: File, photoId: string): Promise<PhotoReady> {
-  const image = await prepareImage(file);
-  await savePhoto(photoId, { blob: image.blob, width: image.width, height: image.height });
+  let image: Awaited<ReturnType<typeof prepareImage>>;
+  try {
+    image = await prepareImage(file);
+  } catch (error) {
+    console.warn("photo not decoded", error instanceof Error ? error.name : error);
+    throw new PhotoFailure("unsupported-file");
+  }
+  try {
+    await savePhoto(photoId, { blob: image.blob, width: image.width, height: image.height });
+  } catch (error) {
+    console.warn("photo not saved", error instanceof Error ? error.name : error);
+    throw new PhotoFailure("storage-failed");
+  }
   return { photoId, base64: image.base64, width: image.width, height: image.height };
 }
 
@@ -78,7 +99,7 @@ export async function quotePdfRequest(file: File): Promise<QuoteRequest | { kind
     return { kind: "blob", url: blob.url };
   } catch (error) {
     console.warn("pdf upload failed", error instanceof Error ? error.name : error);
-    return { kind: "error", error: navigator.onLine ? "model-unavailable" : "offline" };
+    return { kind: "error", error: navigator.onLine ? "upload-failed" : "offline" };
   }
 }
 
@@ -90,10 +111,27 @@ export function failureText(error: ReadFailure): string {
       return copy.errors.rateLimited;
     case "too-large":
       return copy.errors.tooLarge;
-    case "unsupported":
-      return copy.errors.unsupported;
+    case "unsupported-file":
+      return copy.errors.unsupportedFile;
+    case "not-configured":
+      return copy.errors.notConfigured;
     case "model-unavailable":
+      return copy.errors.modelUnavailable;
+    case "incomplete":
+      return copy.errors.incomplete;
+    case "refused":
+      return copy.errors.refused;
+    case "bad-answer":
+      return copy.errors.badAnswer;
+    case "rejected":
+      return copy.errors.rejected;
     case "bad-request":
+      return copy.errors.badRequest;
+    case "upload-failed":
+      return copy.errors.uploadFailed;
+    case "storage-failed":
+      return copy.errors.storageFailed;
+    default:
       return copy.errors.modelUnavailable;
   }
 }

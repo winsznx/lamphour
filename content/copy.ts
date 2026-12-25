@@ -722,8 +722,16 @@ export const copy = {
   errors: {
     rateLimited: "Too many reads from here at once. Wait a minute and try again.",
     tooLarge: "This file is too large. Try a smaller photo or a PDF under 30 MB.",
-    unsupported: "This file type can't be read. Use a photo, a screenshot or a PDF.",
-    modelUnavailable: "Reading is unavailable right now. You can type the numbers instead.",
+    unsupportedFile: "This file type can't be read. Use a JPEG photo, a screenshot or a PDF.",
+    notConfigured: "Reading is switched off on this site right now. You can type the numbers instead.",
+    modelUnavailable: "The reader isn't answering right now. Try again in a minute, or type the numbers instead.",
+    incomplete: "The reader stopped before it finished. Try again.",
+    refused: "The reader wouldn't read this one. Try a closer photo of just the label, or type the numbers.",
+    badAnswer: "The reader's answer didn't check out, so none of it was used. Try again.",
+    rejected: "Lamphour sent a request the reader couldn't take. Try again, or type the numbers instead.",
+    badRequest: "Lamphour couldn't send this. Try again.",
+    uploadFailed: "The PDF didn't reach Lamphour. Check the connection and try again.",
+    storageFailed: "This phone wouldn't save the photo. Free some space and try again.",
     network: "The connection dropped. Your photos and numbers are safe.",
   },
 } as const;
