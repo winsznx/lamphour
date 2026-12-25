@@ -29,6 +29,7 @@ export const copy = {
       claim: "See the hour your lights go out, before you pay.",
       line: "Photograph your appliances and the quote. Get tonight, hour by hour.",
       openDemo: "Open the real flat",
+      openSample: "Open the sample flat",
       startAudit: "Start with one photo",
     },
     labels: {
@@ -63,7 +64,8 @@ export const copy = {
     },
     checked: {
       label: "Checked",
-      claim: "Tested against a real night in Lagos.",
+      claim: "Checked against a measured run in Lagos.",
+      claimBeforeRun: "Checked against published data sheets.",
       line: "Reading accuracy and every miss are published.",
       startAudit: "Start your audit",
     },
@@ -585,30 +587,54 @@ export const copy = {
         read: "Model read",
       },
       noMisses: "No misses in this set.",
+      readNothing: "Nothing",
     },
-    night: {
-      title: "The measured night",
+    run: {
+      title: "The measured run",
+      label:
+        "One measured run on one system, in daylight with the grid switched off, a known load on the inverter and the battery logged every 10 minutes by the owner. A single check.",
       system: "System",
-      loads: "Loads",
-      predicted: "Predicted",
+      load: "Load",
+      predicted: "Predicted cutoff",
+      predictedAt: "Prediction committed",
       measured: "Measured cutoff",
       difference: "Difference",
-      minutes: (minutes: number) => `${minutes} minutes`,
-      kinds: {
-        timedByHand: "One night, one system, timed by hand by the owner. A single check.",
-        inverterLog: "One night, one system, from the inverter's own log. A single check.",
-      },
+      minutes: (minutes: string) => `${minutes} minutes`,
+      afterStart: (minutes: string) => `${minutes} minutes after the grid went off`,
+      range: (low: string, likely: string, high: string) => `${likely} minutes, between ${low} and ${high}`,
       miss: "Outside the predicted range.",
-      pending: "Not measured yet.",
+      inside: "Inside the predicted range.",
+      pending: "The run hasn't happened yet. Its prediction is committed before it starts.",
+    },
+    pendingReading: "The label and quote reading set hasn't been run yet.",
+    sun: {
+      title: "The sun position check",
+      intro: "The sun's position for each hour, checked against the worked example in NREL's Solar Position Algorithm report.",
+      published: "Published",
+      engine: "Lamphour",
+      names: {
+        zenith: "Zenith angle",
+        azimuth: "Azimuth",
+        incidence: "Angle on a 30° panel",
+        declination: "Declination",
+        equationOfTime: "Equation of time, minutes",
+      },
     },
     primarySource: {
       title: "The primary-source check",
       published: "Published runtime",
       engine: "Lamphour's runtime",
       within: (percent: string) => `Within ${percent}%`,
+      intro: "A Trojan T-105 at a constant current, run through the same code that draws your night.",
+      current: (amps: string) => `${amps} A`,
+      minutes: (m: string) => `${m} min`,
+      fitted:
+        "The lead-acid fast-discharge range is centred on this same data sheet, so this checks the arithmetic end to end. It isn't an independent prediction.",
       source: "Source",
     },
     commit: "Commit",
+    commitLead: "Worked out by pnpm evidence at commit",
+    commitDate: (date: string) => `, on ${date}.`,
   },
 
   privacy: {
@@ -618,6 +644,10 @@ export const copy = {
       {
         name: "Stored on Lamphour's servers",
         value: "Nothing from your audit. A large PDF passes through temporary storage and is deleted once read.",
+      },
+      {
+        name: "Kept by Anthropic",
+        value: "Anthropic deletes API inputs and outputs within 30 days, unless its usage policy or the law needs them kept longer.",
       },
       { name: "On your phone", value: "Your audit." },
       { name: "Never", value: "Accounts, tracking, sharing quotes, contacting an installer." },
