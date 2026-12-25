@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { NightScreen } from "@/components/night/night-screen";
+import { ReviewScreen } from "@/components/review/review-screen";
 import { ButtonLink } from "@/components/ui";
 import { copy } from "@/content/copy";
 import { DEMO_AUDIT, DEMO_IS_SAMPLE } from "@/data/demo-flat/flat";
@@ -40,6 +41,7 @@ export function DemoFlat({ month }: { month: number }): ReactNode {
         ))}
       </div>
       {tab === "night" ? <NightScreen audit={audit} month={month} onChange={(change) => setAudit(change)} links={LINKS} /> : null}
+      {tab === "review" ? <ReviewScreen audit={audit} month={month} onChange={(change) => setAudit(change)} readOnly nightHref={LINKS.compare} /> : null}
       <ButtonLink href="/audit" variant="secondary" className="mt-8 w-full">
         {copy.demo.tryYours}
       </ButtonLink>
