@@ -1,0 +1,62 @@
+{
+  "commit": "36cb3bc",
+  "generated": "2026-12-25",
+  "primarySource": {
+    "source": {
+      "maker": "Trojan Battery Company",
+      "document": "T-105 data sheet, revision T-105.DS_020819",
+      "url": "https://assets.ctfassets.net/nh2mdhlonj7m/3RwDBLAA3SCrYnhfDrQnKl/01b3929a9ced420254efa6ced4fb9ab4/T105_Trojan_Data_Sheets.pdf",
+      "productPage": "https://www.trojanbattery.com/product/t-105",
+      "retrieved": "2026-12-25",
+      "conditions": "Constant-rate discharge at 80°F (27°C), voltage kept above 1.75 V/cell (footnotes A and B)"
+    },
+    "rows": [
+      {
+        "currentAmps": 25,
+        "publishedMinutes": 447,
+        "engineMinutes": 445.8253540420236,
+        "error": -0.0026278433064348882
+      },
+      {
+        "currentAmps": 75,
+        "publishedMinutes": 115,
+        "engineMinutes": 114.16537493333244,
+        "error": -0.007257609275370051
+      }
+    ]
+  },
+  "sunPosition": {
+    "source": {
+      "document": "Reda and Andreas, Solar Position Algorithm for Solar Radiation Applications, NREL/TP-560-34302, revised January 2008, Appendix A.5 and Table A5.1",
+      "url": "https://web.archive.org/web/2020/https://www.nrel.gov/docs/fy08osti/34302.pdf",
+      "retrieved": "2026-12-25"
+    },
+    "rows": [
+      {
+        "name": "zenith",
+        "published": 50.11162,
+        "engine": 50.10863785712147
+      },
+      {
+        "name": "azimuth",
+        "published": 194.34024,
+        "engine": 194.34258286147946
+      },
+      {
+        "name": "incidence",
+        "published": 25.187,
+        "engine": 25.185259648163754
+      },
+      {
+        "name": "declination",
+        "published": -9.31434,
+        "engine": -9.315803744629335
+      },
+      {
+        "name": "equationOfTime",
+        "published": 14.641503,
+        "engine": 14.646609789335045
+      }
+    ]
+  }
+}
