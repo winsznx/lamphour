@@ -4,6 +4,8 @@ import { findOutage, loadAt, simulate, STEP_MINUTES } from "./night";
 import type { NightInput, Outage, SwitchOff } from "./types";
 
 export const MAX_SWITCH_OFFS = 4;
+/** A plan has to leave this much usable charge at the end of the outage. Engineering judgement. */
+export const PLAN_RESERVE = 0.05;
 
 export type PlanResult =
   | { kind: "not-needed" }
@@ -12,7 +14,7 @@ export type PlanResult =
 
 function reachesMorning(input: NightInput, outage: Outage, plan: readonly SwitchOff[]): number | null {
   const run = simulate({ ...input, plan }, outage, "likely");
-  return run && run.cutoffMinute === null ? run.chargeAtEnd : null;
+  return run && run.cutoffMinute === null && run.chargeAtEnd >= PLAN_RESERVE ? run.chargeAtEnd : null;
 }
 
 function combinations<T>(items: readonly T[], size: number): T[][] {
