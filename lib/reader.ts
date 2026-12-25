@@ -11,8 +11,11 @@ import {
   QUOTE_SYSTEM_PROMPT,
   quoteModelSchema,
   type InputKind,
+  type ModelField,
 } from "./extraction";
-import { LABEL_MODEL, MODELS, QUOTE_MODEL, UNSURE_MODEL, type ModelId } from "./models";
+import { confirmByCrops, CROP_SYSTEM_PROMPT, cropTargets, cropTextSchema, LABEL_CROP_FIELDS, QUOTE_CROP_FIELDS } from "./crop-check";
+import { cutCrops } from "./crop-image";
+import { CROP_MODEL, LABEL_MODEL, MODELS, QUOTE_MODEL, UNSURE_MODEL, type ModelId } from "./models";
 import { classifyApiError, type ReadError } from "./read-errors";
 import type { LabelResult, QuoteResult } from "./schemas";
 
@@ -40,13 +43,20 @@ function classify(error: unknown): ReadFailure {
   return new ReadFailure("model-unavailable");
 }
 
-async function parse<T extends z.ZodType>(model: ModelId, system: string, content: ResponseInputContent[], schema: T, name: string): Promise<z.output<T>> {
+async function parse<T extends z.ZodType>(
+  model: ModelId,
+  system: string,
+  content: ResponseInputContent[],
+  schema: T,
+  name: string,
+  effort: "low" | "medium" = "medium",
+): Promise<z.output<T>> {
   const response = await openai().responses.parse({
     model,
     instructions: system,
     input: [{ role: "user", content }],
     text: { format: zodTextFormat(schema, name) },
-    reasoning: { effort: "medium" },
+    reasoning: { effort },
     max_output_tokens: 16_000,
     store: false,
   });
@@ -77,6 +87,26 @@ export interface ImageInput {
   height: number;
 }
 
+/** Reads every crop on its own, in one separate call, and returns each crop's characters in order. */
+async function readCrops(imageData: string, rects: Parameters<typeof cutCrops>[1]): Promise<string[]> {
+  const crops = await cutCrops(imageData, rects);
+  const content = crops.flatMap((data, i) => [textBlock(`Crop ${i + 1}:`), imageBlock("image/jpeg", data)]);
+  content.push(textBlock(`Copy the characters in each of the ${crops.length} crops.`));
+  const output = await parse(CROP_MODEL, CROP_SYSTEM_PROMPT, content, cropTextSchema, "crops", "low");
+  return crops.map((_, i) => output.crops.find((c) => c.crop === i + 1)?.text ?? "");
+}
+
+/** A photo's values survive only if each one shows up again when its own crop is read alone. */
+async function confirmPhoto<F extends string, O extends Record<F, ModelField | null>>(
+  output: O,
+  fields: readonly F[],
+  image: { data: string; width: number; height: number },
+): Promise<{ output: O; refused: F[] }> {
+  const targets = cropTargets(output, fields, image.width, image.height);
+  const texts = targets.length > 0 ? await readCrops(image.data, targets.map((t) => t.rect)) : [];
+  return confirmByCrops(output, fields, new Map(targets.map((t, i) => [t.field, texts[i] ?? ""])));
+}
+
 export interface LabelModels {
   model: ModelId;
   /** Read again with this model when any field comes back unsure. null reads once. */
@@ -99,8 +129,9 @@ export async function readLabel(image: ImageInput, models: LabelModels = DEFAULT
       output = await parse(model, LABEL_SYSTEM_PROMPT, content, labelModelSchema, "label");
     }
     if (!output.isRatingLabel) return { kind: "no-label" };
-    const checked = checkLabel(output, input);
-    return { kind: "label", label: checked.read, model, dropped: checked.dropped };
+    const confirmed = await confirmPhoto(output, LABEL_CROP_FIELDS, image);
+    const checked = checkLabel(confirmed.output, input);
+    return { kind: "label", label: checked.read, model, dropped: [...confirmed.refused, ...checked.dropped] };
   } catch (error) {
     return { kind: "error", error: classify(error).reason };
   }
@@ -131,9 +162,10 @@ export async function readQuote(quote: QuoteInput, model: ModelId = QUOTE_MODEL)
   try {
     const output = await parse(model, QUOTE_SYSTEM_PROMPT, content, quoteModelSchema, "quote");
     if (!output.isQuote) return { kind: "not-a-quote" };
-    const checked = checkQuote(output, input);
+    const confirmed = quote.kind === "image" ? await confirmPhoto(output, QUOTE_CROP_FIELDS, quote) : { output, refused: [] };
+    const checked = checkQuote(confirmed.output, input);
     if (!looksLikeQuote(checked.read)) return { kind: "not-a-quote" };
-    return { kind: "quote", quote: checked.read, model, dropped: checked.dropped };
+    return { kind: "quote", quote: checked.read, model, dropped: [...confirmed.refused, ...checked.dropped] };
   } catch (error) {
     return { kind: "error", error: classify(error).reason };
   }

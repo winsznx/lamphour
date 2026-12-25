@@ -31,6 +31,10 @@ const modelNumber = z
 const modelBoolean = z.object({ value: z.boolean(), printed, box: modelBox, page, confidence }).nullable();
 const modelChemistry = z.object({ value: z.enum(CHEMISTRIES), printed, box: modelBox, page, confidence }).nullable();
 
+export type ModelBox = z.infer<typeof modelBox>;
+/** One field as the model returned it: a number, the inverter-compressor flag or a battery chemistry. */
+export type ModelField = NonNullable<z.infer<typeof modelNumber>> | NonNullable<z.infer<typeof modelBoolean>> | NonNullable<z.infer<typeof modelChemistry>>;
+
 export const labelModelSchema = z.object({
   isRatingLabel: z.boolean(),
   applianceType: z.enum(APPLIANCE_TYPES),
@@ -116,12 +120,22 @@ const CHEMISTRY_WORDS: Record<Chemistry, RegExp> = {
   lifepo4: /lithium|lifepo|\blfp\b|li-?ion/i,
 };
 
+const INVERTER_WORDS = /(?<!non[- ]?)inverter/i;
+const NOT_INVERTER_WORDS = /non-?inverter|fixed speed/i;
+
+/** Whether the field's value can be found in a piece of printed text. */
+export function fieldAppearsIn(field: ModelField, text: string): boolean {
+  if (typeof field.value === "number") return valueIsPrinted(field.value, text);
+  if (typeof field.value === "boolean") return (field.value ? INVERTER_WORDS : NOT_INVERTER_WORDS).test(text);
+  return CHEMISTRY_WORDS[field.value].test(text);
+}
+
 export type InputKind =
   | { kind: "image"; photoId: string; width: number; height: number }
   | { kind: "pdf" }
   | { kind: "text"; text: string };
 
-function toBox(box: z.infer<typeof modelBox>, width: number, height: number): Box | null {
+export function toBox(box: ModelBox, width: number, height: number): Box | null {
   if (!box) return null;
   const left = Math.max(0, Math.min(width, box.left));
   const right = Math.max(0, Math.min(width, box.right));
@@ -166,8 +180,7 @@ export function checkLabel(output: LabelModelOutput, input: InputKind): Checked<
   let isInverterCompressor: Read<boolean> = null;
   const compressor = output.isInverterCompressor;
   if (compressor) {
-    const words = compressor.value ? /(?<!non[- ]?)inverter/i : /non-?inverter|fixed speed/i;
-    const source = words.test(compressor.printed) ? toSource(compressor, input) : null;
+    const source = fieldAppearsIn(compressor, compressor.printed) ? toSource(compressor, input) : null;
     if (source) isInverterCompressor = { value: compressor.value, source, confidence: compressor.confidence };
     else dropped.push("isInverterCompressor");
   }
@@ -191,7 +204,7 @@ export function checkQuote(output: QuoteModelOutput, input: InputKind): Checked<
   let batteryChemistry: Read<Chemistry> = null;
   const chemistry = output.batteryChemistry;
   if (chemistry) {
-    const source = CHEMISTRY_WORDS[chemistry.value].test(chemistry.printed) ? toSource(chemistry, input) : null;
+    const source = fieldAppearsIn(chemistry, chemistry.printed) ? toSource(chemistry, input) : null;
     if (source) batteryChemistry = { value: chemistry.value, source, confidence: chemistry.confidence };
     else dropped.push("batteryChemistry");
   }
