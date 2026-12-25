@@ -74,7 +74,7 @@ async function parse<T extends z.ZodType>(
 }
 
 function imageBlock(mediaType: "image/jpeg" | "image/png" | "image/webp", data: string): ResponseInputContent {
-  return { type: "input_image", image_url: `data:${mediaType};base64,${data}`, detail: "high" };
+  return { type: "input_image", image_url: `data:${mediaType};base64,${data}`, detail: "original" };
 }
 
 function textBlock(text: string): ResponseInputContent {
