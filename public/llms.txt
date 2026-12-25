@@ -8,7 +8,7 @@ The model reads labels and quotes. Tested TypeScript works out the night, the su
 
 - [Docs](/docs): the pipeline, the schema, the engine, local setup and rerunning the evidence
 - [What this assumes](/how): every assumption with its range and source
-- [Evidence](/evidence): reading accuracy, the measured run, the T-105 and sun position checks
+- [Evidence](/evidence): the T-105 and sun position checks, with reading accuracy and the measured run as they land
 - [Privacy](/privacy): what is sent, kept and never collected
 
 ## Try it

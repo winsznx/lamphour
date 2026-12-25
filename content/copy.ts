@@ -36,6 +36,7 @@ export const copy = {
       label: "Your labels",
       claim: "It reads the sticker on the back of your fridge.",
       line: "Every number shows the photo it came from.",
+      sampleLine: "Every number shows the photo it came from. These are the sample flat's fridge ratings, typed in from a typical label.",
     },
     tonight: {
       label: "Tonight",
@@ -69,6 +70,7 @@ export const copy = {
       claim: "Checked against a measured run in Lagos.",
       claimBeforeRun: "Checked against published sources.",
       line: "Reading accuracy and every miss are published.",
+      lineBeforeReading: "The battery model matches the battery maker's published runtimes.",
       startAudit: "Start your audit",
     },
     footer: {
@@ -650,6 +652,10 @@ export const copy = {
       {
         name: "Kept by OpenAI",
         value: "Lamphour asks OpenAI not to store its replies. OpenAI keeps abuse monitoring logs for up to 30 days.",
+      },
+      {
+        name: "Sent for sun data",
+        value: "Your location, rounded to about 10 km, to NASA POWER, to fetch hourly sunlight for your area.",
       },
       { name: "On your phone", value: "Your audit." },
       { name: "Never", value: "Accounts, tracking, sharing quotes, contacting an installer." },

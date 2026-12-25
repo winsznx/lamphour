@@ -64,7 +64,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Section label={t.labels.label} claim={t.labels.claim} line={t.labels.line} layout="split">
+      <Section label={t.labels.label} claim={t.labels.claim} line={DEMO_IS_SAMPLE ? t.labels.sampleLine : t.labels.line} layout="split">
         {fridgeRead ? (
           <ul className="rounded-sm border border-hairline p-5">
             {(["volts", "amps", "hertz"] as const).map((field) => {
@@ -138,7 +138,7 @@ export default function Page() {
       <Section
         label={t.checked.label}
         claim={MEASURED_RUN.status === "done" ? t.checked.claim : t.checked.claimBeforeRun}
-        line={t.checked.line}
+        line={READING.status === "done" ? t.checked.line : t.checked.lineBeforeReading}
         layout="split"
       >
         <dl className="grid gap-6">
