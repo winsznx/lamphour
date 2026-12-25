@@ -723,6 +723,7 @@ export const copy = {
     rateLimited: "Too many reads from here at once. Wait a minute and try again.",
     tooLarge: "This file is too large. Try a smaller photo or a PDF under 30 MB.",
     unsupportedFile: "This file type can't be read. Use a JPEG photo, a screenshot or a PDF.",
+    scannedPdf: "This PDF is a scanned picture, so its numbers can't be checked against its text. Add a screenshot or photo of it instead.",
     notConfigured: "Reading is switched off on this site right now. You can type the numbers instead.",
     modelUnavailable: "The reader isn't answering right now. Try again in a minute, or type the numbers instead.",
     incomplete: "The reader stopped before it finished. Try again.",

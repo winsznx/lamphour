@@ -3,6 +3,7 @@ export const READ_ERRORS = [
   "not-configured",
   "too-large",
   "unsupported-file",
+  "scanned-pdf",
   "model-unavailable",
   "incomplete",
   "refused",

@@ -113,6 +113,8 @@ export function failureText(error: ReadFailure): string {
       return copy.errors.tooLarge;
     case "unsupported-file":
       return copy.errors.unsupportedFile;
+    case "scanned-pdf":
+      return copy.errors.scannedPdf;
     case "not-configured":
       return copy.errors.notConfigured;
     case "model-unavailable":

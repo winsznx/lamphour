@@ -12,9 +12,11 @@ import {
   quoteModelSchema,
   type InputKind,
   type ModelField,
+  type QuoteModelOutput,
 } from "./extraction";
 import { confirmByCrops, CROP_SYSTEM_PROMPT, cropTargets, cropTextSchema, LABEL_CROP_FIELDS, QUOTE_CROP_FIELDS } from "./crop-check";
 import { cutCrops } from "./crop-image";
+import { confirmByPages, pdfPageTexts } from "./pdf-check";
 import { CROP_MODEL, LABEL_MODEL, MODELS, QUOTE_MODEL, UNSURE_MODEL, type ModelId } from "./models";
 import { classifyApiError, type ReadError } from "./read-errors";
 import type { LabelResult, QuoteResult } from "./schemas";
@@ -107,6 +109,14 @@ async function confirmPhoto<F extends string, O extends Record<F, ModelField | n
   return confirmByCrops(output, fields, new Map(targets.map((t, i) => [t.field, texts[i] ?? ""])));
 }
 
+/** Pasted text is checked against the message itself in checkQuote. Photos and PDFs are checked here. */
+async function confirmQuote(output: QuoteModelOutput, quote: QuoteInput, pdfPages: string[] | undefined): Promise<{ output: QuoteModelOutput; refused: string[] }> {
+  if (quote.kind === "image") return confirmPhoto(output, QUOTE_CROP_FIELDS, quote);
+  if (quote.kind === "text") return { output, refused: [] };
+  if (!pdfPages) throw new ReadFailure("unsupported-file");
+  return confirmByPages(output, QUOTE_CROP_FIELDS, pdfPages);
+}
+
 export interface LabelModels {
   model: ModelId;
   /** Read again with this model when any field comes back unsure. null reads once. */
@@ -159,10 +169,19 @@ export async function readQuote(quote: QuoteInput, model: ModelId = QUOTE_MODEL)
     content = [textBlock(`Read the quote in this pasted message. Copy printed characters exactly from it.\n\n<message>\n${quote.text}\n</message>`)];
   }
 
+  const pdfPages =
+    quote.kind === "pdf"
+      ? await pdfPageTexts(quote.data).catch((error: unknown) => {
+          console.warn("pdf text not read", error instanceof Error ? error.name : "unknown");
+          return undefined;
+        })
+      : undefined;
+  if (pdfPages === null) return { kind: "error", error: "scanned-pdf" };
+
   try {
     const output = await parse(model, QUOTE_SYSTEM_PROMPT, content, quoteModelSchema, "quote");
     if (!output.isQuote) return { kind: "not-a-quote" };
-    const confirmed = quote.kind === "image" ? await confirmPhoto(output, QUOTE_CROP_FIELDS, quote) : { output, refused: [] };
+    const confirmed = await confirmQuote(output, quote, pdfPages);
     const checked = checkQuote(confirmed.output, input);
     if (!looksLikeQuote(checked.read)) return { kind: "not-a-quote" };
     return { kind: "quote", quote: checked.read, model, dropped: [...confirmed.refused, ...checked.dropped] };
