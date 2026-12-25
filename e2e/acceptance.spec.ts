@@ -152,6 +152,24 @@ test.describe("the night", () => {
     });
   });
 
+  test("the health slider and its preset move the answer at the top", async ({ page }) => {
+    // #given an audit on its night at full health
+    await auditByHand(page);
+    await page.getByRole("link", { name: "These are right" }).click();
+    await page.waitForURL("**/night");
+    const top = page.getByRole("heading", { level: 1 });
+    const full = await top.textContent();
+
+    // #when the slider drops to 50% of the label
+    await page.getByRole("slider", { name: "Battery health" }).fill("0.5");
+
+    // #then the answer moves, and the 70% preset moves it again
+    await expect(top).not.toHaveText(full ?? "");
+    const half = await top.textContent();
+    await page.getByRole("button", { name: /^70%/ }).click();
+    await expect(top).not.toHaveText(half ?? "");
+  });
+
   test("still renders when sun data fails, and the refill loads on retry", async ({ page }) => {
     // #given sun data that answers 529
     await auditByHand(page, "down");
