@@ -1,0 +1,21 @@
+{
+  "source": {
+    "maker": "Trojan Battery Company",
+    "document": "T-105 data sheet, revision T-105.DS_020819",
+    "url": "https://assets.ctfassets.net/nh2mdhlonj7m/3RwDBLAA3SCrYnhfDrQnKl/01b3929a9ced420254efa6ced4fb9ab4/T105_Trojan_Data_Sheets.pdf",
+    "productPage": "https://www.trojanbattery.com/product/t-105",
+    "retrieved": "2026-12-25",
+    "conditions": "Constant-rate discharge at 80°F (27°C), voltage kept above 1.75 V/cell (footnotes A and B)"
+  },
+  "battery": {
+    "chemistry": "tubular_lead_acid",
+    "nominalVolts": 6,
+    "capacityAh": { "5": 185, "10": 207, "20": 225, "100": 250 },
+    "ratedHour": 20
+  },
+  "published": [
+    { "currentAmps": 25, "runtimeMinutes": 447 },
+    { "currentAmps": 75, "runtimeMinutes": 115 }
+  ],
+  "notes": "The data sheet's ratings run the battery to 1.75 V/cell, its full rated capacity, so the check uses a depth of discharge of 1.0 and a temperature factor of 1.0 at the rated 27°C. The data sheet is for a flooded deep-cycle cell, the closest published lead-acid discharge table to the batteries sold in Lagos."
+}
