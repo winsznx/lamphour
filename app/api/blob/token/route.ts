@@ -30,7 +30,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     });
     return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    console.warn("upload token refused", error instanceof Error ? error.message : "unknown");
+    console.warn("upload token refused", error instanceof Error ? error.name : "unknown");
     return NextResponse.json({ error: "upload-refused" }, { status: 400 });
   }
 }
