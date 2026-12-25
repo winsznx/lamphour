@@ -11,7 +11,7 @@ import {
   quoteModelSchema,
   type InputKind,
 } from "./extraction";
-import { LABEL_MODEL, QUOTE_MODEL, supportsServerFallback, UNSURE_MODEL, type ModelId } from "./models";
+import { LABEL_MODEL, MODELS, QUOTE_MODEL, supportsServerFallback, UNSURE_MODEL, type ModelId } from "./models";
 import type { LabelResult, QuoteResult } from "./schemas";
 
 type ReadError = Extract<LabelResult, { kind: "error" }>["error"];
@@ -72,20 +72,28 @@ export interface ImageInput {
   height: number;
 }
 
-export async function readLabel(image: ImageInput): Promise<LabelResult> {
+export interface LabelModels {
+  model: ModelId;
+  /** Read again with this model when any field comes back unsure. null reads once. */
+  unsureModel: ModelId | null;
+}
+
+const DEFAULT_LABEL_MODELS: LabelModels = { model: LABEL_MODEL, unsureModel: UNSURE_MODEL };
+
+export async function readLabel(image: ImageInput, models: LabelModels = DEFAULT_LABEL_MODELS): Promise<LabelResult> {
   const input: InputKind = { kind: "image", photoId: image.photoId, width: image.width, height: image.height };
   const content: ContentBlock[] = [
     imageBlock(image.mediaType, image.data),
     { type: "text", text: `This photo is ${image.width} x ${image.height} pixels. Read the rating label.` },
   ];
   try {
-    let model: ModelId = LABEL_MODEL;
+    let model: ModelId = models.model;
     let output = await parse(model, LABEL_SYSTEM_PROMPT, content, labelModelSchema);
     const unsure = [output.watts, output.volts, output.amps, output.hertz, output.powerFactor, output.isInverterCompressor].some(
       (f) => f?.confidence === "unsure",
     );
-    if (unsure && model !== UNSURE_MODEL) {
-      model = UNSURE_MODEL;
+    if (unsure && models.unsureModel !== null && model !== models.unsureModel) {
+      model = models.unsureModel;
       output = await parse(model, LABEL_SYSTEM_PROMPT, content, labelModelSchema);
     }
     if (!output.isRatingLabel) return { kind: "no-label" };
@@ -101,7 +109,7 @@ export type QuoteInput =
   | { kind: "pdf"; data: string }
   | { kind: "text"; text: string };
 
-export async function readQuote(quote: QuoteInput): Promise<QuoteResult> {
+export async function readQuote(quote: QuoteInput, model: ModelId = QUOTE_MODEL): Promise<QuoteResult> {
   let input: InputKind;
   let content: ContentBlock[];
   if (quote.kind === "image") {
@@ -122,12 +130,29 @@ export async function readQuote(quote: QuoteInput): Promise<QuoteResult> {
   }
 
   try {
-    const output = await parse(QUOTE_MODEL, QUOTE_SYSTEM_PROMPT, content, quoteModelSchema);
+    const output = await parse(model, QUOTE_SYSTEM_PROMPT, content, quoteModelSchema);
     if (!output.isQuote) return { kind: "not-a-quote" };
     const checked = checkQuote(output, input);
     if (!looksLikeQuote(checked.read)) return { kind: "not-a-quote" };
-    return { kind: "quote", quote: checked.read, model: QUOTE_MODEL, dropped: checked.dropped };
+    return { kind: "quote", quote: checked.read, model, dropped: checked.dropped };
   } catch (error) {
     return { kind: "error", error: classify(error).reason };
   }
 }
+
+/** Gate two: one short text message to a model, to prove the key and the model ID work. */
+export async function ping(model: ModelId): Promise<{ ok: true; text: string } | { ok: false; error: string }> {
+  try {
+    const response = await anthropic().messages.create({
+      model,
+      max_tokens: 64,
+      messages: [{ role: "user", content: "Reply with the single word: ready" }],
+    });
+    const text = response.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    return { ok: true, text };
+  } catch (error) {
+    return { ok: false, error: error instanceof Anthropic.APIError ? `${error.status ?? ""} ${error.message}` : error instanceof Error ? error.message : String(error) };
+  }
+}
+
+export const ALL_MODELS: readonly ModelId[] = Object.values(MODELS);

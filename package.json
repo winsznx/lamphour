@@ -15,7 +15,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "evidence": "tsx scripts/run-evidence.ts"
+    "evidence": "tsx scripts/run-evidence.ts",
+    "gate:models": "tsx --env-file-if-exists=.env.local scripts/check-models.ts",
+    "gate:labels": "tsx --env-file-if-exists=.env.local scripts/read-labels.ts",
+    "gate:crops": "tsx scripts/check-crops.ts",
+    "gate:quotes": "tsx --env-file-if-exists=.env.local scripts/read-quotes.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",
@@ -35,6 +39,7 @@
     "@typescript/native": "npm:typescript@7.1.2",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.16",
     "typescript": "npm:@typescript/typescript6@6.0.2",
