@@ -1,0 +1,13 @@
+internal/
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.git/
+CLAUDE.md
+AGENTS.md
+.claude/
+test-results/
+playwright-report/
+coverage/

@@ -1,0 +1,13 @@
+internal/
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.vercel/
+.DS_Store
+dist/
+target/
+CLAUDE.md
+AGENTS.md
+.claude/
