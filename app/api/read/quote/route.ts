@@ -1,4 +1,4 @@
-import { del } from "@vercel/blob";
+import { del, get } from "@vercel/blob";
 import { NextResponse, type NextRequest } from "next/server";
 import { readQuote, type QuoteInput } from "@/lib/claude";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
@@ -22,11 +22,14 @@ function isOwnBlob(url: string): boolean {
 
 async function readBlob(url: string): Promise<QuoteInput | null> {
   try {
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) return null;
-    const bytes = new Uint8Array(await response.arrayBuffer());
+    const result = await get(url, { access: "private", useCache: false });
+    if (!result || result.statusCode !== 200) return null;
+    const bytes = new Uint8Array(await new Response(result.stream).arrayBuffer());
     if (bytes.byteLength > MAX_BLOB_BYTES) return null;
     return { kind: "pdf", data: Buffer.from(bytes).toString("base64") };
+  } catch (error) {
+    console.error("blob read failed", error instanceof Error ? error.name : "unknown");
+    return null;
   } finally {
     await del(url).catch((error: unknown) => {
       console.error("blob delete failed", error instanceof Error ? error.name : "unknown");
