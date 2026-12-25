@@ -35,10 +35,12 @@ function run<T>(store: string, mode: IDBTransactionMode, action: (s: IDBObjectSt
           db.close();
           resolve(request.result);
         };
-        tx.onerror = () => {
+        const fail = (): void => {
           db.close();
           reject(tx.error ?? new Error("indexedDB transaction failed"));
         };
+        tx.onerror = fail;
+        tx.onabort = fail;
       }),
   );
 }

@@ -655,15 +655,60 @@ export const copy = {
     delete: "Delete everything on this device",
     deleted: "Done. Nothing is left here.",
     retention: "Anthropic's retention terms",
+    retentionUrl: "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+    deleting: "Deleting",
+    deleteFailed: "This browser wouldn't delete its storage. Clear this site's data in the browser settings.",
   },
 
   docs: {
     title: "Docs",
-    pipeline: "The pipeline",
-    schema: "The schema",
-    engine: "The engine",
-    setup: "Local setup",
-    evidence: "Rerunning the evidence",
+    pipeline: {
+      title: "The pipeline",
+      lines: [
+        "The browser shrinks each photo to at most 2,000 pixels on its long edge and keeps that copy on the device for the crops.",
+        "The photo goes to /api/read/label, which asks Claude for every number printed on the rating label, with the exact text and the box it came from.",
+        "Code then drops any value that doesn't appear in the text the model quoted as printed, and keeps each box inside the photo. A value that can't be traced to printed text is never shown.",
+        "You confirm or correct each number on the review screen. Only confirmed, corrected or typed numbers reach the engine.",
+        "The engine, plain TypeScript with no model in it, works out the night, the surge check, the switch-off plan and the refill.",
+      ],
+    },
+    schema: {
+      title: "The schema",
+      lines: [
+        "Every number read from a label or quote has a value, a source and a confidence.",
+        "The source is a box on the photo, a page of a PDF, or a span of pasted text, always with the characters as printed.",
+        "Label fields: power, voltage, current, frequency, power factor, and whether the compressor is an inverter type.",
+        "Quote fields: inverter VA, watts and surge, battery count, voltage, Ah, kWh and type, panel count and watts, charge controller amps, grid charger amps and price.",
+        "A field missing from the label or quote is null, never a guess.",
+      ],
+    },
+    engine: {
+      title: "The engine",
+      lines: [
+        "The night runs in 15-minute steps from the start of the longest block of off hours.",
+        "Each step draws the running appliances through the inverter's efficiency and idle draw, with the battery's usable capacity scaled for health, temperature and the fast-discharge loss for its chemistry.",
+        "Three runs use the early, likely and late end of every uncertain value. The early and late runs give the range around the likely cutoff.",
+        "The switch-off plan searches for the fewest appliances to switch off, as late as possible, to reach morning with 5% left. Locked appliances are never chosen.",
+        "The refill takes NASA POWER hourly sunlight and air temperature for the house, turns it onto the panels, takes off heat and wiring losses, and caps it at the charge controller.",
+      ],
+    },
+    setup: {
+      title: "Local setup",
+      lines: [
+        "Node 24 and pnpm 10.",
+        "pnpm install, then copy .env.example to .env.local and set ANTHROPIC_API_KEY. BLOB_READ_WRITE_TOKEN is only needed for PDFs over 3 MB.",
+        "pnpm dev starts the site on port 3000. The sample flat works without a key.",
+        "pnpm test runs the engine, extraction and copy tests. pnpm test:e2e runs the browser tests.",
+      ],
+    },
+    evidence: {
+      title: "Rerunning the evidence",
+      lines: [
+        "pnpm evidence reruns the T-105 and sun position checks and writes data/evidence/checks.json with the commit it ran on.",
+        "It refuses to run on uncommitted changes, so every number on the evidence page points at a commit.",
+      ],
+    },
+    llms: "Plain-text index for language models",
   },
 
   errors: {

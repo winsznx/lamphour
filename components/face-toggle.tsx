@@ -5,7 +5,8 @@ import { useSyncExternalStore, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 
 type Face = "night" | "day";
-const KEY = "lamphour-face";
+export const FACE_KEY = "lamphour-face";
+const KEY = FACE_KEY;
 const listeners = new Set<() => void>();
 
 function readFace(): Face {
