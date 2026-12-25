@@ -1,3 +1,6 @@
+import { ScreenPlaceholder } from "@/components/screen-placeholder";
+import { copy } from "@/content/copy";
+
 export default function Home() {
-  return <main className="p-6 text-4xl font-semibold">Lamphour</main>;
+  return <ScreenPlaceholder label={copy.landing.hero.label} title={copy.landing.hero.claim} />;
 }
