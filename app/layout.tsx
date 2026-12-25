@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
+import { FACE_SCRIPT } from "@/components/face-toggle";
+import { SiteHeader } from "@/components/site-header";
 import { copy } from "@/content/copy";
 import "./globals.css";
 
@@ -19,8 +21,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
-      <body>{children}</body>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FACE_SCRIPT }} />
+      </head>
+      <body>
+        <SiteHeader />
+        {children}
+      </body>
     </html>
   );
 }

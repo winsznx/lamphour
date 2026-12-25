@@ -79,6 +79,7 @@ export const copy = {
 
   demo: {
     strip: "A real two-bedroom flat in Lagos. Real labels, a real quote.",
+    sampleStrip: "A sample two-bedroom flat in Lagos, typed in from typical labels and quotes.",
     tabs: {
       night: "Night",
       review: "Labels and quote",
@@ -232,10 +233,26 @@ export const copy = {
 
   night: {
     lightsOut: (time: string) => `Lights out at ${time}`,
+    lightsOutLead: "Lights out at",
     range: (low: string, high: string, dependsOn: string) => `Between ${low} and ${high}, depending on ${dependsOn}.`,
     reachMorning: (percent: string) => `You reach morning with ${percent}% left.`,
+    rangeMorning: (low: string, dependsOn: string) =>
+      `As early as ${low}, or it lasts till morning, depending on ${dependsOn}.`,
+    worstCase: (time: string) => `At worst, lights out at ${time}.`,
     went: (names: string) => `Off: ${names}`,
     watts: (watts: string) => `${watts} W`,
+    dependsOn: {
+      batteryChemistry: "the battery",
+      applianceWatts: "your appliances",
+      assumptions: "the assumptions",
+    },
+    timeline: "Battery charge for every hour the grid is off",
+    hourRow: (hour: string, low: string, likely: string, high: string, watts: string) =>
+      `${hour}: ${likely}% left, between ${low}% and ${high}%, ${watts} W running`,
+    hourRowDark: (hour: string) => `${hour}: dark`,
+    noBattery: "Confirm the battery on the quote, and your night appears here.",
+    noQuote: "Add a quote, and your night appears here.",
+    addQuote: "Add the quote",
     computing: "Working out your night",
     noOffHours: "Mark the hours the light is usually off, and your night appears here.",
     markHours: "Mark the hours",
@@ -250,6 +267,7 @@ export const copy = {
       already: "You reach morning without switching anything off.",
       apply: "Apply this plan",
       undo: "Undo the plan",
+      applied: "Plan applied. The timeline shows it.",
       cannot: (kwh: string) => `This quote can't carry your night. It needs about ${kwh} kWh more usable battery.`,
     },
 
@@ -263,6 +281,9 @@ export const copy = {
         `No. Starting the ${name} with ${others} on needs about ${watts} W for a moment. This inverter gives about ${limit} W.`,
       noAlone: (name: string, watts: string) => `No. The ${name} alone needs about ${watts} W to start.`,
       steady: (watts: string, limit: string) => `Everything on at once is ${watts} W. The inverter carries ${limit} W.`,
+      unknownLimit: "The quote doesn't give the inverter's rating, so the start can't be checked.",
+      dial: (watts: string, limit: string) => `Starting demand ${watts} W against a limit of ${limit} W`,
+      titleNone: "Starting motors",
       noMotor: "Nothing here has a motor that needs a starting surge.",
     },
 
@@ -278,6 +299,7 @@ export const copy = {
       noPanelsNoCharger: "The quote has no panels and no charger rating, so the refill can't be worked out.",
       sunMissing: "Sun data didn't load.",
       curve: "Panel output by hour",
+      curveLabel: (peak: string, time: string) => `Panel output by hour, peaking near ${peak} W around ${time}`,
     },
 
     health: {
