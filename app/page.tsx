@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { NightStrip } from "@/components/night/night-strip";
 import { Timeline } from "@/components/night/timeline";
 import { SurgeDial } from "@/components/night/surge-dial";
 import { ButtonLink, Quiet } from "@/components/ui";
@@ -47,13 +48,13 @@ export default function Page() {
 
   return (
     <main>
-      <section className="flex min-h-svh items-center py-10">
-        <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 md:grid-cols-[1.1fr_1fr] md:items-center">
+      <section className="flex min-h-svh items-center py-6 md:py-10">
+        <div className="mx-auto grid w-full max-w-5xl gap-6 px-4 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-10">
           <div>
             <p className="text-quiet">{t.hero.label}</p>
-            <h1 className="mt-3 text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">{t.hero.claim}</h1>
-            <p className="mt-5 max-w-prose text-xl text-quiet">{t.hero.line}</p>
-            <div className="mt-8 flex flex-wrap gap-2">
+            <h1 className="mt-2 text-[2.5rem] font-semibold leading-none tracking-tight sm:text-7xl sm:leading-[1.02]">{t.hero.claim}</h1>
+            <p className="mt-4 max-w-prose text-xl text-quiet md:mt-5">{t.hero.line}</p>
+            <div className="mt-6 flex flex-wrap gap-2 md:mt-8">
               <ButtonLink href="/flat/demo">{DEMO_IS_SAMPLE ? t.hero.openSample : t.hero.openDemo}</ButtonLink>
               <ButtonLink href="/audit" variant="secondary">
                 {t.hero.startAudit}
@@ -87,7 +88,12 @@ export default function Page() {
 
       {result && cutoff !== null ? (
         <Section label={t.tonight.label} claim={t.tonight.claim(roundedClock(cutoff))} line={t.tonight.line} layout="split-reverse">
-          <Timeline result={result} nameOf={nameOf} />
+          <div className="md:hidden">
+            <Timeline result={result} nameOf={nameOf} compact />
+          </div>
+          <div className="hidden md:block">
+            <Timeline result={result} nameOf={nameOf} />
+          </div>
         </Section>
       ) : null}
 
@@ -126,7 +132,12 @@ export default function Page() {
                     {v.outcome.result.cutoff.likely === null ? copy.compare.lastsTillMorning : roundedClock(v.outcome.result.cutoff.likely)}
                   </span>
                 </p>
-                <Timeline result={v.outcome.result} nameOf={nameOf} compact />
+                <div className="md:hidden">
+                  <NightStrip result={v.outcome.result} />
+                </div>
+                <div className="hidden md:block">
+                  <Timeline result={v.outcome.result} nameOf={nameOf} compact />
+                </div>
               </div>
             ) : null,
           )}
