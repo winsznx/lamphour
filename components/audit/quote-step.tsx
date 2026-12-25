@@ -10,6 +10,7 @@ import type { AuditChange } from "@/lib/audit-store";
 import { number } from "@/lib/format";
 import { failureText, keepPhoto, photoFailureReason, quotePdfRequest, readQuoteRequest } from "@/lib/read-client";
 import type { QuoteRequest } from "@/lib/schemas";
+import { savePhoto } from "@/lib/storage";
 
 type Mode = "idle" | "paste" | "manual";
 type ManualField = keyof typeof copy.audit.quote.fields;
@@ -182,7 +183,9 @@ export function QuoteStep({ audit, onChange }: { audit: Audit; onChange: AuditCh
 
   const addPdf = (file: File | undefined): void => {
     if (!file || full) return;
-    const quote = newQuote({ kind: "pdf", name: file.name, pages: null }, "reading");
+    const fileId = newId("pdf");
+    savePhoto(fileId, { blob: file, width: 0, height: 0 }).catch((error: unknown) => console.warn("pdf not kept", error instanceof Error ? error.name : error));
+    const quote = newQuote({ kind: "pdf", name: file.name, pages: null, fileId }, "reading");
     add(quote);
     void readInto(onChange, quote.id, quotePdfRequest(file));
   };

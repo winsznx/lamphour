@@ -12,7 +12,8 @@ import { activeQuote, nightInput, reviewRows, toEngineAppliance, type Audit, typ
 import { naira, number, roundedClock, watts } from "@/lib/format";
 import { applianceNames, inSentence } from "@/lib/names";
 import { buildNightView } from "@/lib/night-view";
-import { LABEL_NUMBER_FIELDS, QUOTE_NUMBER_FIELDS, type Read, type Source } from "@/lib/schemas";
+import { LABEL_NUMBER_FIELDS, QUOTE_NUMBER_FIELDS, type Box, type Read, type Source } from "@/lib/schemas";
+import { PDF_RENDER_SCALE, usePdfPage } from "./pdf-page";
 import { Crop, OutlinedPhoto, useStoredPhoto, type PhotoRef } from "./photo-crop";
 
 type Change = (change: (audit: Audit) => Audit) => void;
@@ -44,8 +45,35 @@ function showValue(field: Field, value: ReviewValue): string {
   return number(value);
 }
 
-function SourceLine({ source, text, photo }: { source: Source; text: string | null; photo: PhotoRef | null }): ReactNode {
+/** A crop with the full photo or page behind it, outlined, a tap away. */
+function CropToggle({ image, box, label }: { image: PhotoRef; box: Box; label: string }): ReactNode {
   const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-2">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={copy.review.openPhoto} className="block min-h-12">
+        <Crop photo={image} box={box} label={label} />
+      </button>
+      {open ? (
+        <div className="mt-2">
+          <OutlinedPhoto photo={image} box={box} label={label} />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function PdfSource({ fileId, page, box, printed }: { fileId: string; page: number; box: Box; printed: string }): ReactNode {
+  const image = usePdfPage(fileId, page);
+  const line = `${copy.review.page(page)}, ${copy.review.asPrinted(printed)}`;
+  return (
+    <>
+      {image ? <CropToggle image={image} box={[box[0] * PDF_RENDER_SCALE, box[1] * PDF_RENDER_SCALE, box[2] * PDF_RENDER_SCALE, box[3] * PDF_RENDER_SCALE]} label={line} /> : null}
+      <p className="mt-2 text-sm text-quiet">{line}</p>
+    </>
+  );
+}
+
+function SourceLine({ source, text, photo, pdfFileId }: { source: Source; text: string | null; photo: PhotoRef | null; pdfFileId: string | null }): ReactNode {
   if (source.kind === "text" && text) {
     const before = text.slice(Math.max(0, source.start - 28), source.start);
     const after = text.slice(source.end, source.end + 28);
@@ -57,20 +85,8 @@ function SourceLine({ source, text, photo }: { source: Source; text: string | nu
       </p>
     );
   }
-  if (source.kind === "image" && photo && source.box) {
-    return (
-      <div className="mt-2">
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={copy.review.openPhoto} className="block min-h-12">
-          <Crop photo={photo} box={source.box} label={copy.review.asPrinted(source.printed)} />
-        </button>
-        {open ? (
-          <div className="mt-2">
-            <OutlinedPhoto photo={photo} box={source.box} label={copy.review.asPrinted(source.printed)} />
-          </div>
-        ) : null}
-      </div>
-    );
-  }
+  if (source.kind === "image" && photo && source.box) return <CropToggle image={photo} box={source.box} label={copy.review.asPrinted(source.printed)} />;
+  if (source.kind === "pdf" && pdfFileId && source.box) return <PdfSource fileId={pdfFileId} page={source.page} box={source.box} printed={source.printed} />;
   return (
     <p className="mt-2 text-sm text-quiet">
       {source.kind === "pdf" ? `${copy.review.page(source.page)}, ` : ""}
@@ -132,7 +148,7 @@ function Editor({ field, initial, onSave, onCancel }: { field: Field; initial: R
   );
 }
 
-function FieldRow({ field, read, review, readOnly, text, photo, onReview }: { field: Field; read: NonNullable<Read<ReviewValue>>; review: FieldReview | undefined; readOnly: boolean; text: string | null; photo: PhotoRef | null; onReview: (r: FieldReview) => void }): ReactNode {
+function FieldRow({ field, read, review, readOnly, text, photo, pdfFileId = null, onReview }: { field: Field; read: NonNullable<Read<ReviewValue>>; review: FieldReview | undefined; readOnly: boolean; text: string | null; photo: PhotoRef | null; pdfFileId?: string | null; onReview: (r: FieldReview) => void }): ReactNode {
   const [editing, setEditing] = useState(false);
   const value = review?.value ?? read.value;
   const unit = copy.fields.units[field];
@@ -170,7 +186,7 @@ function FieldRow({ field, read, review, readOnly, text, photo, onReview }: { fi
           </div>
         )}
       </div>
-      <SourceLine source={read.source} text={text} photo={photo} />
+      <SourceLine source={read.source} text={text} photo={photo} pdfFileId={pdfFileId} />
       {editing ? (
         <Editor
           field={field}
@@ -241,7 +257,19 @@ function QuoteGroup({ quote, index, readOnly, photos, onChange }: { quote: Audit
         {present.map((field) => {
           const r = read[field];
           if (!r) return null;
-          return <FieldRow key={field} field={field} read={r} review={quote.review[field]} readOnly={readOnly} text={text} photo={photoFor(r.source)} onReview={(rv) => setReview(field, rv)} />;
+          return (
+            <FieldRow
+              key={field}
+              field={field}
+              read={r}
+              review={quote.review[field]}
+              readOnly={readOnly}
+              text={text}
+              photo={photoFor(r.source)}
+              pdfFileId={quote.origin.kind === "pdf" ? (quote.origin.fileId ?? null) : null}
+              onReview={(rv) => setReview(field, rv)}
+            />
+          );
         })}
       </ul>
       {missing.length > 0 ? (

@@ -34,7 +34,7 @@ export interface AuditAppliance {
 
 export type QuoteOrigin =
   | { kind: "image"; photoId: string }
-  | { kind: "pdf"; name: string; pages: number | null }
+  | { kind: "pdf"; name: string; pages: number | null; /** The PDF kept on this device for its crops. */ fileId?: string }
   | { kind: "text"; text: string }
   | { kind: "manual" };
 
