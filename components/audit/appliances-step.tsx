@@ -6,12 +6,13 @@ import { useStoredPhoto } from "@/components/review/photo-crop";
 import { Stepper } from "@/components/stepper";
 import { Button, Quiet } from "@/components/ui";
 import { copy } from "@/content/copy";
+import { APPLIANCE_POWER_FACTOR, valueFor } from "@/engine/assumptions";
 import { applianceWatts, TYPICAL_WATTS } from "@/engine/load";
 import { APPLIANCE_TYPES, type ApplianceType } from "@/engine/types";
 import { defaultRuns, newId, toEngineAppliance, type Audit, type AuditAppliance } from "@/lib/audit";
 import type { AuditChange } from "@/lib/audit-store";
 import { fileToBase64 } from "@/lib/images";
-import { watts } from "@/lib/format";
+import { number, watts } from "@/lib/format";
 import { failureText, keepPhoto, photoFailureReason, readLabelPhoto, type PhotoReady, type ReadFailure } from "@/lib/read-client";
 import { loadPhoto } from "@/lib/storage";
 
@@ -58,16 +59,18 @@ function ApplianceCard({ appliance, overrides, onChange }: { appliance: AuditApp
   const status = appliance.status;
   const failure: ReadFailure | null = appliance.error ?? null;
   const reading = status === "reading";
+  const derivedLine = (volts: number, amps: number, confirmed: boolean): string => {
+    const pf = engine.powerFactor ?? valueFor(APPLIANCE_POWER_FACTOR, "likely", overrides[APPLIANCE_POWER_FACTOR.id]);
+    const line = copy.review.derivedWattsWithPf(watts(applianceWatts({ ...engine, volts, amps }, "likely", overrides)), number(volts), number(amps), number(pf));
+    return confirmed ? line : `${line}, ${copy.audit.appliances.confirmNext}`;
+  };
   const wattsLine =
     appliance.typedWatts !== null
       ? copy.audit.appliances.watts(watts(appliance.typedWatts))
       : appliance.read?.watts
         ? withSource(watts(appliance.read.watts.value), appliance.review.watts !== undefined)
         : status === "read" && engine.watts === null && appliance.read?.volts && appliance.read.amps
-          ? withSource(
-              watts(applianceWatts({ ...engine, volts: appliance.read.volts.value, amps: appliance.read.amps.value }, "likely", overrides)),
-              appliance.review.volts !== undefined && appliance.review.amps !== undefined,
-            )
+          ? derivedLine(appliance.read.volts.value, appliance.read.amps.value, appliance.review.volts !== undefined && appliance.review.amps !== undefined)
           : status === "manual"
             ? `${copy.audit.appliances.watts(watts(TYPICAL_WATTS[appliance.type].likely))}, ${copy.audit.appliances.typical}`
             : null;
