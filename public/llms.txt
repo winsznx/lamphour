@@ -1,0 +1,3 @@
+# Lamphour
+
+> Shows a household the hour their lights go out on the backup power system they're about to buy.
