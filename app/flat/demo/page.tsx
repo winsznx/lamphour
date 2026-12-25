@@ -5,10 +5,12 @@ import { DemoFlat } from "./demo-flat";
 
 export const metadata: Metadata = { title: `${copy.demo.tabs.night} | ${copy.brand.name}` };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { tab } = await searchParams;
+  const initialTab = tab === "review" || tab === "compare" ? tab : "night";
   return (
     <Screen>
-      <DemoFlat month={new Date().getMonth() + 1} />
+      <DemoFlat month={new Date().getMonth() + 1} initialTab={initialTab} />
     </Screen>
   );
 }

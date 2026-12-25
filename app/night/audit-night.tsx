@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { NightScreen } from "@/components/night/night-screen";
 import { Quiet } from "@/components/ui";
 import { copy } from "@/content/copy";
-import { updateAudit, useAudit } from "@/lib/audit-store";
+import { useFlat } from "@/lib/audit-store";
 
 const LINKS = {
   compare: "/compare",
@@ -15,7 +15,7 @@ const LINKS = {
 };
 
 export function AuditNight(): ReactNode {
-  const { ready, audit } = useAudit();
+  const { ready, audit, change } = useFlat("device");
   if (!ready) return <Quiet className="text-lg">{copy.night.computing}</Quiet>;
-  return <NightScreen audit={audit} month={new Date().getMonth() + 1} onChange={updateAudit} links={LINKS} />;
+  return <NightScreen audit={audit} month={new Date().getMonth() + 1} onChange={change} links={LINKS} />;
 }

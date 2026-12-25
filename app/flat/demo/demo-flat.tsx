@@ -5,10 +5,11 @@ import { NightScreen } from "@/components/night/night-screen";
 import { ReviewScreen } from "@/components/review/review-screen";
 import { ButtonLink } from "@/components/ui";
 import { copy } from "@/content/copy";
-import { DEMO_AUDIT, DEMO_IS_SAMPLE } from "@/data/demo-flat/flat";
-import type { Audit } from "@/lib/audit";
+import { DEMO_IS_SAMPLE } from "@/data/demo-flat/flat";
+import { useFlat } from "@/lib/audit-store";
 
-type Tab = "night" | "review" | "compare";
+export type DemoTab = "night" | "review" | "compare";
+type Tab = DemoTab;
 const TABS: readonly Tab[] = ["night", "review", "compare"];
 
 const LINKS = {
@@ -20,9 +21,9 @@ const LINKS = {
 };
 
 /** The judge path. Everything here comes from fixed data in the repo and no model is called. */
-export function DemoFlat({ month }: { month: number }): ReactNode {
-  const [audit, setAudit] = useState<Audit>(DEMO_AUDIT);
-  const [tab, setTab] = useState<Tab>("night");
+export function DemoFlat({ month, initialTab }: { month: number; initialTab: Tab }): ReactNode {
+  const { audit, change } = useFlat("demo");
+  const [tab, setTab] = useState<Tab>(initialTab);
   return (
     <>
       <p className="mb-4 border-l-2 border-ink pl-3 text-quiet">{DEMO_IS_SAMPLE ? copy.demo.sampleStrip : copy.demo.strip}</p>
@@ -40,8 +41,8 @@ export function DemoFlat({ month }: { month: number }): ReactNode {
           </button>
         ))}
       </div>
-      {tab === "night" ? <NightScreen audit={audit} month={month} onChange={(change) => setAudit(change)} links={LINKS} /> : null}
-      {tab === "review" ? <ReviewScreen audit={audit} month={month} onChange={(change) => setAudit(change)} readOnly nightHref={LINKS.compare} /> : null}
+      {tab === "night" ? <NightScreen audit={audit} month={month} onChange={change} links={LINKS} /> : null}
+      {tab === "review" ? <ReviewScreen audit={audit} month={month} onChange={change} readOnly nightHref={LINKS.compare} /> : null}
       <ButtonLink href="/audit" variant="secondary" className="mt-8 w-full">
         {copy.demo.tryYours}
       </ButtonLink>
