@@ -311,8 +311,8 @@ export function ReviewScreen({ audit, month, onChange, readOnly = false, photos,
   if (rows.length === 0 && audit.appliances.length === 0) return <p className="text-lg">{copy.review.nothingRead}</p>;
   return (
     <>
-      <h1 className="mb-2 text-3xl font-semibold leading-tight">{copy.review.title(rows.length)}</h1>
-      <Quiet className="mb-6">{readOnly ? copy.review.readOnly : pending > 0 ? copy.review.pending(pending) : copy.review.allDone}</Quiet>
+      <h1 className="mb-2 text-3xl font-semibold leading-tight">{rows.length > 0 ? copy.review.title(rows.length) : copy.review.titleNone}</h1>
+      {rows.length > 0 ? <Quiet className="mb-6">{readOnly ? copy.review.readOnly : pending > 0 ? copy.review.pending(pending) : copy.review.allDone}</Quiet> : null}
       {view?.question.kind === "ask" ? (
         <div className="mb-8">
           <QuestionCard key={unknownKey(view.question.question.unknown)} question={view.question.question} audit={audit} onChange={onChange} />

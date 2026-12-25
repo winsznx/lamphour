@@ -275,6 +275,7 @@ export const copy = {
   review: {
     title: (count: number) => `${count} numbers read. Check them against the photos.`,
     confirmAll: "These are right",
+    titleNone: "Nothing read from a photo yet. Typed and typical numbers are used as they are.",
     confirmRow: "Confirm this number",
     correctRow: "Correct this number",
     changed: "you changed this",
