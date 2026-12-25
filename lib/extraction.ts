@@ -166,7 +166,7 @@ export function checkLabel(output: LabelModelOutput, input: InputKind): Checked<
   let isInverterCompressor: Read<boolean> = null;
   const compressor = output.isInverterCompressor;
   if (compressor) {
-    const words = compressor.value ? /inverter/i : /non-?inverter|fixed speed/i;
+    const words = compressor.value ? /(?<!non[- ]?)inverter/i : /non-?inverter|fixed speed/i;
     const source = words.test(compressor.printed) ? toSource(compressor, input) : null;
     if (source) isInverterCompressor = { value: compressor.value, source, confidence: compressor.confidence };
     else dropped.push("isInverterCompressor");

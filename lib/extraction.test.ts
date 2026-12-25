@@ -75,6 +75,15 @@ describe("label check", () => {
     expect(said.read.isInverterCompressor?.value).toBe(true);
     expect(unsaid.read.isInverterCompressor).toBeNull();
   });
+
+  it("drops an inverter compressor read from a label that says non-inverter", () => {
+    // #given a model that read "NON-INVERTER" as an inverter compressor
+    const output = { ...emptyLabel, isInverterCompressor: { ...field(0, "NON-INVERTER"), value: true } };
+    // #when the printed text is checked
+    const { read } = checkLabel(output, image);
+    // #then the value is dropped
+    expect(read.isInverterCompressor).toBeNull();
+  });
 });
 
 const emptyQuote: QuoteModelOutput = {
