@@ -22,7 +22,7 @@ An OpenAI model reads two things: the rating label on each appliance and the ins
 
 Code then checks every value against the source itself and drops anything that fails. On a photo, each value's crop is cut out on the server and read again on its own in a separate call (`lib/crop-check.ts`), and the value has to be in that crop. In a PDF, the characters the model quoted have to be on the page it named, in the PDF's own text layer (`lib/pdf-check.ts`), and a scanned PDF with no text layer is refused with a request for a screenshot. In pasted text, the characters have to be in the message. A field the label doesn't print stays empty and is listed as not on the label. On `/review` the person sees each number next to its crop, page or highlighted text, and confirms or corrects it. Only confirmed, corrected or typed numbers reach the engine (`toEngineAppliance` and `toSystemQuote` in `lib/audit.ts`).
 
-Labels and quotes both go to `gpt-5.5` through the Responses API, with `store: false`. Once the ten-label run picks a faster label model, any label it marks unsure is read again by `gpt-5.5` (`lib/models.ts`).
+Labels and quotes both go to `gpt-5.5` through the Responses API, with `store: false`. Each photo value's crop is read again by `gpt-5.4-mini`, also with `store: false` (`lib/models.ts`).
 
 The engine is plain TypeScript with no model call in it. It works out the charge every 15 minutes, the cutoff and its range, the starting surge of every motor, the fewest switch-offs that reach morning, and which unknown would move the cutoff most. No model produces a runtime, a verdict or a recommendation.
 
@@ -58,7 +58,7 @@ In `.env.local`, set `OPENAI_API_KEY` to read labels and quotes. `BLOB_READ_WRIT
 - Sun position: Reda and Andreas, Solar Position Algorithm for Solar Radiation Applications, NREL/TP-560-34302.
 - Panel model and losses: Dobos, PVWatts Version 5 Manual, NREL/TP-6A20-62641.
 - Battery data: Trojan Battery Company, T-105 data sheet, and the Power-Sonic PSL-FP-IFR18650EC LiFePO4 data sheet.
-- Models: GPT-5.5 by OpenAI, used through the OpenAI API under OpenAI's Services Agreement.
+- Models: GPT-5.5 and GPT-5.4 mini by OpenAI, used through the OpenAI API under OpenAI's Services Agreement.
 - Archivo typeface by Omnibus-Type, SIL Open Font License 1.1.
 - Lucide icons, ISC.
 
@@ -71,6 +71,8 @@ In `.env.local`, set `OPENAI_API_KEY` to read labels and quotes. `BLOB_READ_WRIT
 | tailwindcss, @tailwindcss/postcss | 4.3.5 | MIT |
 | lucide-react | 1.96.0 | ISC |
 | @vercel/blob | 3.0.1 | Apache-2.0 |
+| unpdf (bundles Mozilla pdf.js, Apache-2.0) | 3.1.0 | MIT |
+| sharp (its prebuilt libvips is LGPL-3.0) | 0.35.6 | Apache-2.0 |
 | vitest | 5.1.2 | MIT |
 | @playwright/test | 1.66.1 | Apache-2.0 |
 | eslint | 10.17.0 | MIT |
