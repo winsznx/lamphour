@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Quiet, Screen } from "@/components/ui";
 import { copy } from "@/content/copy";
 import { number } from "@/lib/format";
-import { CHECKS, READING } from "@/lib/evidence-data";
+import { CHECKS, READING, type ReadingSet } from "@/lib/evidence-data";
 
 export const metadata: Metadata = { title: `${copy.evidence.title} | ${copy.brand.name}` };
 
@@ -18,28 +18,48 @@ function CommitLink({ commit }: { commit: string }): ReactNode {
   );
 }
 
-function Reading(): ReactNode {
+function ReadingSetView({ set, kind }: { set: ReadingSet; kind: "labels" | "quotes" }): ReactNode {
   const t = copy.evidence.reading;
-  if (READING.status === "pending") return <Quiet>{copy.evidence.pendingReading}</Quiet>;
-  const r = READING;
+  const k = t[kind];
   return (
     <>
+      <h3 className="mb-3 text-lg font-semibold">{k.title}</h3>
       <dl className="grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-4 gap-y-2">
-        <dt className="text-quiet">{t.photos}</dt>
-        <dd className="tabular-nums">{r.photos}</dd>
+        <dt className="text-quiet">{k.items}</dt>
+        <dd className="tabular-nums">{set.items}</dd>
         <dt className="text-quiet">{t.source}</dt>
-        <dd>{r.source}</dd>
+        <dd>{k.source}</dd>
         <dt className="text-quiet">{t.method}</dt>
-        <dd>{r.method}</dd>
+        <dd>{k.method}</dd>
         <dt className="text-quiet">{t.model}</dt>
-        <dd>{r.model}</dd>
+        <dd>{set.model ?? t.noModel}</dd>
         <dt className="text-quiet">{t.exact}</dt>
-        <dd className="text-2xl tabular-nums">{t.exactValue(r.fieldsExact, r.fieldsPrinted)}</dd>
+        <dd className="text-2xl tabular-nums">{t.exactValue(set.fieldsExact, set.fieldsPrinted)}</dd>
+        <dt className="text-quiet">{t.perfect}</dt>
+        <dd className="tabular-nums">{t.exactValue(set.perfect, set.items)}</dd>
         <dt className="text-quiet">{t.invented}</dt>
-        <dd className="text-2xl tabular-nums">{r.invented}</dd>
+        <dd className="text-2xl tabular-nums">{set.invented}</dd>
+        {set.medianMs !== null ? (
+          <>
+            <dt className="text-quiet">{t.median}</dt>
+            <dd className="tabular-nums">{t.seconds((set.medianMs / 1000).toFixed(1))}</dd>
+          </>
+        ) : null}
       </dl>
-      <h3 className="mt-6 font-semibold">{t.misses}</h3>
-      {r.misses.length === 0 ? (
+      {set.sources && set.sources.length > 0 ? (
+        <ul className="mt-4 grid gap-1 text-sm">
+          {set.sources.map((s) => (
+            <li key={s.item}>
+              <a href={s.url} className="underline underline-offset-2" rel="noreferrer" target="_blank">
+                {s.item}
+              </a>
+              <span className="text-quiet">{t.accessed(s.accessed)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <h4 className="mt-6 font-semibold">{t.misses}</h4>
+      {set.misses.length === 0 ? (
         <Quiet className="mt-2">{t.noMisses}</Quiet>
       ) : (
         <table className="mt-2 w-full border-collapse text-left text-sm">
@@ -51,9 +71,12 @@ function Reading(): ReactNode {
             </tr>
           </thead>
           <tbody>
-            {r.misses.map((m) => (
-              <tr key={`${m.photo}-${m.field}`} className="border-b border-hairline align-top">
-                <td className="py-2 pr-2">{m.crop ? <Image src={m.crop} alt={m.printed} width={96} height={48} unoptimized className="h-12 w-auto rounded-sm" /> : m.field}</td>
+            {set.misses.map((m) => (
+              <tr key={`${m.item}-${m.field}`} className="border-b border-hairline align-top">
+                <td className="py-2 pr-2">
+                  {m.crop ? <Image src={m.crop} alt={m.printed} width={96} height={48} unoptimized className="h-12 w-auto rounded-sm" /> : null}
+                  <span className="block text-quiet">{t.missWhere(m.item, m.field)}</span>
+                </td>
                 <td className="py-2 pr-2 tabular-nums">{m.printed}</td>
                 <td className="py-2 tabular-nums text-fail">{m.read ?? t.readNothing}</td>
               </tr>
@@ -61,8 +84,20 @@ function Reading(): ReactNode {
           </tbody>
         </table>
       )}
+    </>
+  );
+}
+
+function Reading(): ReactNode {
+  if (READING.status === "pending") return <Quiet>{copy.evidence.pendingReading}</Quiet>;
+  const r = READING;
+  return (
+    <>
+      {r.labels ? <ReadingSetView set={r.labels} kind="labels" /> : <Quiet>{copy.evidence.pendingLabels}</Quiet>}
+      <div className="mt-8">{r.quotes ? <ReadingSetView set={r.quotes} kind="quotes" /> : <Quiet>{copy.evidence.pendingQuotes}</Quiet>}</div>
       <Quiet className="mt-3 text-sm">
-        {copy.evidence.commit}: <CommitLink commit={r.commit} />
+        {copy.evidence.reading.ranOn(r.site)} <CommitLink commit={r.commit} />
+        {copy.evidence.commitDate(r.generated)}
       </Quiet>
     </>
   );

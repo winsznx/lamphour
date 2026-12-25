@@ -18,19 +18,29 @@ const checksSchema = z.object({
 });
 export type Checks = z.infer<typeof checksSchema>;
 
+const readingSetSchema = z.object({
+  items: z.number().int(),
+  perfect: z.number().int(),
+  fieldsPrinted: z.number().int(),
+  fieldsExact: z.number().int(),
+  invented: z.number().int(),
+  medianMs: z.number().nullable(),
+  model: z.string().nullable(),
+  misses: z.array(z.object({ item: z.string(), field: z.string(), printed: z.string(), read: z.string().nullable(), crop: z.string().nullable() })),
+  /** Where each public listing came from, for the quote set. */
+  sources: z.array(z.object({ item: z.string(), url: z.url(), accessed: z.string() })).optional(),
+});
+export type ReadingSet = z.infer<typeof readingSetSchema>;
+
 const readingSchema = z.discriminatedUnion("status", [
   z.object({ status: z.literal("pending") }),
   z.object({
     status: z.literal("done"),
     commit: z.string(),
-    photos: z.number().int(),
-    source: z.string(),
-    method: z.string(),
-    model: z.string(),
-    fieldsPrinted: z.number().int(),
-    fieldsExact: z.number().int(),
-    invented: z.number().int(),
-    misses: z.array(z.object({ photo: z.string(), field: z.string(), printed: z.string(), read: z.string().nullable(), crop: z.string().nullable() })),
+    generated: z.string(),
+    site: z.url(),
+    labels: readingSetSchema.optional(),
+    quotes: readingSetSchema.optional(),
   }),
 ]);
 export type ReadingEvidence = z.infer<typeof readingSchema>;

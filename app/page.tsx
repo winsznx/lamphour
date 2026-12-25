@@ -149,7 +149,7 @@ export default function Page() {
       <Section
         label={t.checked.label}
         claim={t.checked.claim}
-        line={READING.status === "done" ? t.checked.line : t.checked.lineBeforeReading}
+        line={READING.status === "done" && READING.labels ? t.checked.line : t.checked.lineBeforeReading}
         layout="split"
       >
         <dl className="grid gap-6">
@@ -159,10 +159,10 @@ export default function Page() {
               <dd className="mt-1 text-3xl tabular-nums">{copy.evidence.primarySource.within(Math.max(0.1, Math.abs(r.error * 100)).toFixed(1))}</dd>
             </div>
           ))}
-          {READING.status === "done" ? (
+          {READING.status === "done" && READING.labels ? (
             <div className="border-t border-hairline pt-3">
-              <dt className="text-quiet">{copy.evidence.reading.exact}</dt>
-              <dd className="mt-1 text-3xl tabular-nums">{copy.evidence.reading.exactValue(READING.fieldsExact, READING.fieldsPrinted)}</dd>
+              <dt className="text-quiet">{t.checked.labelsExact}</dt>
+              <dd className="mt-1 text-3xl tabular-nums">{copy.evidence.reading.exactValue(READING.labels.fieldsExact, READING.labels.fieldsPrinted)}</dd>
             </div>
           ) : null}
         </dl>

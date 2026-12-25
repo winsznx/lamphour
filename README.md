@@ -32,7 +32,7 @@ All of it is on `/evidence`, read from `data/evidence/`, with the commit each nu
 
 - Primary-source check: one Trojan T-105 at a constant current, run through the same code that draws the night. The data sheet gives 447 minutes at 25 A and 115 minutes at 75 A. Lamphour gives 446 and 114, within 0.3% and 0.7%. The lead-acid fast-discharge range is centred on this same data sheet, so this checks the arithmetic end to end. It isn't an independent prediction.
 - Sun position: the engine matches the worked example in NREL's Solar Position Algorithm report (Table A5.1) to within 0.01 degrees for zenith, azimuth, declination and the angle on a 30 degree panel.
-- Label and quote reading: not run yet. It needs the owner's photo set.
+- Label and quote reading: not run yet. It needs the owner's label photos and the public listings. `pnpm evidence --labels <folder> --quotes <folder>` reads each one on the live site against a truth file written before any read, and CI replays the recorded responses (`lib/reading-evidence.test.ts`).
 
 Built with Claude Code by Tim.
 
