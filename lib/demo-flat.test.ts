@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_AUDIT, DEMO_SUN } from "@/data/demo-flat/flat";
-import { roundedClock, clock, percent } from "@/lib/format";
 import { activeQuote, nightInput } from "@/lib/audit";
+import { clock, percent, roundedClock } from "@/lib/format";
 import { buildNightView, type NightView } from "@/lib/night-view";
 
 const DECEMBER = 12;
@@ -39,17 +39,36 @@ describe("the sample flat on quote A", () => {
     }).toEqual({ steps: [["fan-1", "00:00"], ["pump", "05:00"]], left: "5" });
   });
 
-  it("asks for the battery type first, because it moves the cutoff most", () => {
+  it("asks for the battery type first, because its answers move the cutoff by 70 minutes", () => {
     // #given the quote doesn't say what kind of battery it is
     // #when the unknowns are ranked
-    // #then the battery type comes first
-    expect(view.question.kind === "ask" && view.question.question.unknown.kind).toBe("batteryChemistry");
+    // #then the battery type comes first, with its spread
+    expect(view.question.kind === "ask" && { kind: view.question.question.unknown.kind, spread: Math.round(view.question.question.spreadMinutes) }).toEqual({
+      kind: "batteryChemistry",
+      spread: 70,
+    });
   });
 
-  it("starts every motor on the 3.5 kVA inverter", () => {
+  it("refills by 12:10 on a typical December day and 12:50 on a poor one", () => {
+    // #given the four 450 W panels and NASA POWER's Lagos days
+    // #when the refill is worked out from the night's end
+    // #then the battery is full by these times
+    expect(view.refill.kind === "panels" && [view.refill.typical.fullAt, view.refill.poor.fullAt].map((m) => (m === null ? null : roundedClock(m)))).toEqual([
+      "12:10",
+      "12:50",
+    ]);
+  });
+
+  it("starts every motor on the 3.5 kVA inverter, the pump needing 3,413 W of a 5,600 W surge limit", () => {
     // #given the fridge, freezer and pump
     // #when the surge is checked
     // #then all three start, the pump being the hardest
-    expect(view.surge && { starts: view.surge.motors.every((m) => m.starts), worst: view.surge.worst?.applianceId }).toEqual({ starts: true, worst: "pump" });
+    const worst = view.surge?.worst;
+    expect(view.surge && worst && {
+      starts: view.surge.motors.every((m) => m.starts),
+      worst: worst.applianceId,
+      demand: Math.round(worst.demand.likely),
+      limit: worst.limitWatts,
+    }).toEqual({ starts: true, worst: "pump", demand: 3413, limit: 5600 });
   });
 });
