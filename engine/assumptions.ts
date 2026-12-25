@@ -386,9 +386,10 @@ export const TRANSPOSITION_SOURCE: Source = judgement(
 
 export const SUN_POSITION_SOURCE: Source = {
   kind: "report",
-  title: "Reda and Andreas, Solar Position Algorithm for Solar Radiation Applications, NREL/TP-560-34302, revised 2008",
-  url: "https://web.archive.org/web/2020/https://www.nrel.gov/docs/fy08osti/34302.pdf",
-  detail: "Checked against the report's worked example in Table A5.1.",
+  title: "NOAA Global Monitoring Laboratory, Solar Calculation Details, after Meeus, Astronomical Algorithms",
+  url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
+  detail:
+    "Checked against the worked example in Table A5.1 of Reda and Andreas, Solar Position Algorithm for Solar Radiation Applications, NREL/TP-560-34302, revised 2008.",
 };
 
 export const SUN_DATA_SOURCE: Source = {
