@@ -1,3 +1,21 @@
 # Lamphour
 
-> Shows a household the hour their lights go out on the backup power system they're about to buy.
+> Shows a household in Lagos the hour their lights go out on the backup power system they're about to buy, from photos of their appliance labels and the installer's quote.
+
+The model reads labels and quotes. Tested TypeScript works out the night, the surge check, the switch-off plan and the refill. The person confirms every number before it's used.
+
+## Docs
+
+- [Docs](/docs): the pipeline, the schema, the engine, local setup and rerunning the evidence
+- [What this assumes](/how): every assumption with its range and source
+- [Evidence](/evidence): reading accuracy, the measured run, the T-105 and sun position checks
+- [Privacy](/privacy): what is sent, kept and never collected
+
+## Try it
+
+- [Sample flat](/flat/demo): a full night with no model call
+- [Start an audit](/audit)
+
+## Source
+
+- [Repository](https://github.com/winsznx/lamphour)

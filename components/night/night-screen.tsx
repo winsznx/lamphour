@@ -26,6 +26,7 @@ interface NightScreenProps {
   month: number;
   onChange: (change: (audit: Audit) => Audit) => void;
   links: NightLinks;
+  onRetrySun?: () => void;
 }
 
 const HEALTH_PRESET = 0.7;
@@ -139,7 +140,7 @@ function refillLine(range: RefillRange, full: (t: string) => string, partial: (p
   return range.fullAt !== null ? full(roundedClock(range.fullAt)) : partial(percent(range.chargeAtMidnight));
 }
 
-function RefillCard({ view, placeName }: { view: NightView; placeName: string }): ReactNode {
+function RefillCard({ view, placeName, onRetrySun }: { view: NightView; placeName: string; onRetrySun: (() => void) | undefined }): ReactNode {
   const refill = view.refill;
   if (refill.kind === "none") {
     return view.outcome.kind === "night" ? (
@@ -152,6 +153,11 @@ function RefillCard({ view, placeName }: { view: NightView; placeName: string })
     return (
       <Card title={copy.night.refill.title}>
         <p>{copy.night.refill.sunMissing}</p>
+        {onRetrySun ? (
+          <Button variant="secondary" className="mt-4" onClick={onRetrySun}>
+            {copy.common.retry}
+          </Button>
+        ) : null}
       </Card>
     );
   }
@@ -197,9 +203,18 @@ function HealthCard({ health, onChange }: { health: number; onChange: (value: nu
   );
 }
 
-export function NightScreen({ audit, month, onChange, links }: NightScreenProps): ReactNode {
+export function NightScreen({ audit, month, onChange, links, onRetrySun }: NightScreenProps): ReactNode {
   const quote = activeQuote(audit);
-  const view = useMemo(() => (quote ? buildNightView(nightInput(audit, quote, true), audit.sun, audit.dontKnow, month) : null), [audit, quote, month]);
+  const built = useMemo((): { view: NightView | null; failed: boolean } => {
+    if (!quote) return { view: null, failed: false };
+    try {
+      return { view: buildNightView(nightInput(audit, quote, true), audit.sun, audit.dontKnow, month), failed: false };
+    } catch (error) {
+      console.error("night engine failed", error instanceof Error ? error.message : error);
+      return { view: null, failed: true };
+    }
+  }, [audit, quote, month]);
+  const view = built.view;
   const nameOf = useMemo(() => applianceNames(audit), [audit]);
 
   const bar = (
@@ -216,6 +231,13 @@ export function NightScreen({ audit, month, onChange, links }: NightScreenProps)
     </BottomBar>
   );
 
+  if (built.failed) {
+    return (
+      <Card tone="fail">
+        <p className="text-lg">{copy.night.engineError}</p>
+      </Card>
+    );
+  }
   if (!quote || !view) {
     return (
       <Card>
@@ -263,7 +285,7 @@ export function NightScreen({ audit, month, onChange, links }: NightScreenProps)
           onUndo={() => onChange((a) => ({ ...a, plan: null }))}
         />
         <SurgeCard view={view} nameOf={nameOf} />
-        <RefillCard view={view} placeName={audit.place?.name ?? ""} />
+        <RefillCard view={view} placeName={audit.place?.name ?? ""} onRetrySun={onRetrySun} />
         <HealthCard health={audit.health} onChange={(health) => onChange((a) => ({ ...a, health }))} />
       </div>
       {bar}
