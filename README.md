@@ -22,7 +22,7 @@ Claude reads two things: the rating label on each appliance and the installer's 
 
 Code then checks each value against the printed text the model quoted and drops anything that isn't there. A field the label doesn't print stays empty and is listed as not on the label. On `/review` the person sees each number next to its crop, page or highlighted text, and confirms or corrects it. Only confirmed, corrected or typed numbers reach the engine (`toEngineAppliance` and `toSystemQuote` in `lib/audit.ts`).
 
-Labels and quotes both go to `claude-opus-5-6` for now, with server-side refusal fallback on. Anything marked unsure is read a second time. The label model is meant to drop to a faster one once the ten-label run picks it.
+Labels and quotes both go to `claude-opus-5-6` for now, with server-side refusal fallback on. Once the ten-label run picks a faster label model, any label it marks unsure is read again by Opus (`lib/models.ts`).
 
 The engine is plain TypeScript with no model call in it. It works out the charge every 15 minutes, the cutoff and its range, the starting surge of every motor, the fewest switch-offs that reach morning, and which unknown would move the cutoff most. No model produces a runtime, a verdict or a recommendation.
 
