@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEPTH_OF_DISCHARGE, PEUKERT_EXPONENT } from "./assumptions";
 import { applianceWatts, dutyCycle } from "./load";
-import { bankVolts, findOutage, nominalBatteryWh, rateFactor, runNight, simulate, steadyLimitWatts } from "./night";
+import { bankVolts, chemistryFor, findOutage, nominalBatteryWh, rateFactor, runNight, simulate, steadyLimitWatts } from "./night";
 import { planNight } from "./plan";
 import { nextQuestion, unknownKey } from "./question";
 import { arrayPeakWatts, cellTemperature, chargerHours, panelWatts, refillDay } from "./refill";
@@ -173,6 +173,14 @@ describe("5.4 cutoff and range", () => {
     const { cutoff } = night(flat({ system: { ...flatQuote, batteryCount: 1, batteryChemistry: null } }));
     expect(cutoff.early ?? Infinity).toBeLessThanOrEqual(cutoff.likely ?? Infinity);
     expect(cutoff.likely ?? Infinity).toBeLessThanOrEqual(cutoff.late ?? Infinity);
+  });
+
+  it("takes an unknown battery as tubular lead-acid early and likely, and LiFePO4 late", () => {
+    // #given a quote that doesn't say what kind of battery it is
+    const silent = { ...flatQuote, batteryChemistry: null };
+    // #when each run picks its chemistry
+    // #then the early and likely runs are lead-acid and the late run is lithium
+    expect((["early", "likely", "late"] as const).map((s) => chemistryFor(silent, s))).toEqual(["tubular_lead_acid", "tubular_lead_acid", "lifepo4"]);
   });
 
   it("never gives a later cutoff for more load", () => {
