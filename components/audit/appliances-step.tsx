@@ -155,7 +155,7 @@ export function AppliancesStep({ audit, onChange }: { audit: Audit; onChange: Au
       const photoId = newId("photo");
       const appliance: AuditAppliance = {
         id,
-        photoId,
+        photoId: null,
         status: "reading",
         error: null,
         read: null,
@@ -169,7 +169,10 @@ export function AppliancesStep({ audit, onChange }: { audit: Audit; onChange: Au
       };
       onChange((a) => ({ ...a, appliances: [...a.appliances, appliance], plan: null }));
       keepPhoto(file, photoId).then(
-        (photo) => read(onChange, id, photo),
+        (photo) => {
+          patch(onChange, id, { photoId });
+          return read(onChange, id, photo);
+        },
         (error: unknown) => patch(onChange, id, { status: "unreadable", error: photoFailureReason(error) }),
       );
     }
