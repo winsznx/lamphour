@@ -675,7 +675,7 @@ export const copy = {
       lines: [
         "The browser shrinks each photo to at most 2,000 pixels on its long edge and keeps that copy on the device for the crops.",
         "The photo goes to /api/read/label, which asks an OpenAI model for every number printed on the rating label, with the exact text and the box it came from.",
-        "Code then drops any value that doesn't appear in the text the model quoted as printed, and keeps each box inside the photo. A value that can't be traced to printed text is never shown.",
+        "Code then checks every value against the source itself. On a photo, each value's crop is cut out and read again on its own in a separate call, and the value has to be in it. In a PDF, the characters have to be on the page named, in the PDF's own text. In pasted text, they have to be in your message. A value that fails is never shown.",
         "You confirm or correct each number on the review screen. Only confirmed, corrected or typed numbers reach the engine.",
         "The engine, plain TypeScript with no model in it, works out the night, the surge check, the switch-off plan and the refill.",
       ],
