@@ -41,7 +41,7 @@ export function Timeline({ result, nameOf, compact = false }: TimelineProps): Re
             </span>
             <span className="text-right text-sm tabular-nums text-quiet">{dark ? "" : copy.night.watts(watts(row.acWatts))}</span>
             {cutoffAt !== null && cutoff !== null ? (
-              <span className="pointer-events-none absolute left-0 right-[5.25rem] flex items-center gap-2" style={{ top: `${cutoffAt * 100}%` }} aria-hidden>
+              <span className="pointer-events-none absolute left-0 right-[5.25rem] flex -translate-y-1/2 items-center gap-2" style={{ top: `${cutoffAt * 100}%` }} aria-hidden>
                 <span className="h-0.5 flex-1 bg-cutoff" />
                 <span className="bg-face pl-1 text-sm font-semibold text-cutoff tabular-nums">{roundedClock(cutoff)}</span>
               </span>
