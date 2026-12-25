@@ -13,7 +13,7 @@ Live: https://lamphour-ivory.vercel.app
 | Innovation and Creativity, Innovation and Originality | A quote tested against one specific night, answered as a clock time, a switch-off plan and a surge verdict | `/`, `/flat/demo`, the question on `/review` | `engine/night.ts`, `engine/plan.ts`, `engine/question.ts` |
 | Technical Execution and Complexity, Technical Implementation | A pure TypeScript engine with unit tests, typed vision extraction with printed-text checks, NASA POWER hourly sun data, ranking of unknowns by how far they move the cutoff, CI on every push to main | `/how`, `/evidence` | `engine/`, `lib/extraction.ts`, `lib/nasa-power.ts`, `.github/workflows/ci.yml` |
 | Design and User Experience, User Experience and Presentation | One-handed phone flow for use in the dark: primary actions in the bottom third, 48 px targets, a day face for printing, every empty and error state written | `/audit`, `/night`, `/schedule` | `components/`, `e2e/one-hand.spec.ts` |
-| Presentation and Impact, Real World Impact | A schedule the household can print or send on WhatsApp, checked against a published battery data sheet, with a measured run on its way to `/evidence` | `/schedule`, `/evidence` | `components/schedule/`, `scripts/run-evidence.ts` |
+| Presentation and Impact, Real World Impact | A schedule the household can print or send on WhatsApp, checked against a published battery data sheet | `/schedule`, `/evidence` | `components/schedule/`, `scripts/run-evidence.ts` |
 | AI Integration and Responsible Use | The model only reads. Every number carries its source and a confirm step, and `/evidence` has a place for reading accuracy with every miss listed, pending real label photos | `/review`, `/evidence`, `/privacy` | `lib/reader.ts`, `lib/extraction.ts`, `lib/audit.ts` |
 
 ## How the AI is used
@@ -33,7 +33,6 @@ All of it is on `/evidence`, read from `data/evidence/`, with the commit each nu
 - Primary-source check: one Trojan T-105 at a constant current, run through the same code that draws the night. The data sheet gives 447 minutes at 25 A and 115 minutes at 75 A. Lamphour gives 446 and 114, within 0.3% and 0.7%. The lead-acid fast-discharge range is centred on this same data sheet, so this checks the arithmetic end to end. It isn't an independent prediction.
 - Sun position: the engine matches the worked example in NREL's Solar Position Algorithm report (Table A5.1) to within 0.01 degrees for zenith, azimuth, declination and the angle on a 30 degree panel.
 - Label and quote reading: not run yet. It needs the owner's photo set.
-- Measured run: not run yet. Its prediction is committed before it starts.
 
 Built with Claude Code by Tim.
 
@@ -84,7 +83,6 @@ In `.env.local`, set `OPENAI_API_KEY` to read labels and quotes. `BLOB_READ_WRIT
 
 - Lamphour can't measure a battery. It trusts the label, adjusted by the health slider.
 - The physics is a first-order energy model with ranges. It leaves out wiring losses, battery ageing beyond the slider, and inverter faults.
-- The measured run is one run on one system, in daylight with the grid switched off. It isn't a night.
 - Sun data is a typical and a poor day for the month, from five years of NASA POWER hourly data. It can't forecast tomorrow.
 - The refill assumes panels at 10 degrees facing the equator, and doesn't take daytime loads off the panel output.
 - The sky model is isotropic, which reads slightly low on clear mornings next to the Perez model PVWatts uses.

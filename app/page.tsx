@@ -6,7 +6,7 @@ import { ButtonLink, Quiet } from "@/components/ui";
 import { copy } from "@/content/copy";
 import { DEMO_AUDIT, DEMO_IS_SAMPLE } from "@/data/demo-flat/flat";
 import { activeQuote, nightInput } from "@/lib/audit";
-import { CHECKS, MEASURED_RUN, READING } from "@/lib/evidence-data";
+import { CHECKS, READING } from "@/lib/evidence-data";
 import { clock, number, numberWord, roundedClock, watts } from "@/lib/format";
 import { applianceNames } from "@/lib/names";
 import { buildNightView } from "@/lib/night-view";
@@ -137,7 +137,7 @@ export default function Page() {
 
       <Section
         label={t.checked.label}
-        claim={MEASURED_RUN.status === "done" ? t.checked.claim : t.checked.claimBeforeRun}
+        claim={t.checked.claim}
         line={READING.status === "done" ? t.checked.line : t.checked.lineBeforeReading}
         layout="split"
       >

@@ -67,8 +67,7 @@ export const copy = {
     },
     checked: {
       label: "Checked",
-      claim: "Checked against a measured run in Lagos.",
-      claimBeforeRun: "Checked against published sources.",
+      claim: "Checked against published sources.",
       line: "Reading accuracy and every miss are published.",
       lineBeforeReading: "The battery model matches the battery maker's published runtimes.",
       startAudit: "Start your audit",
@@ -594,23 +593,6 @@ export const copy = {
       },
       noMisses: "No misses in this set.",
       readNothing: "Nothing",
-    },
-    run: {
-      title: "The measured run",
-      label:
-        "One measured run on one system, in daylight with the grid switched off, a known load on the inverter and the battery logged every 10 minutes by the owner. A single check.",
-      system: "System",
-      load: "Load",
-      predicted: "Predicted cutoff",
-      predictedAt: "Prediction committed",
-      measured: "Measured cutoff",
-      difference: "Difference",
-      minutes: (minutes: string) => `${minutes} minutes`,
-      afterStart: (minutes: string) => `${minutes} minutes after the grid went off`,
-      range: (low: string, likely: string, high: string) => `${likely} minutes, between ${low} and ${high}`,
-      miss: "Outside the predicted range.",
-      inside: "Inside the predicted range.",
-      pending: "The run hasn't happened yet. Its prediction is committed before it starts.",
     },
     pendingReading: "The label and quote reading set hasn't been run yet.",
     sun: {

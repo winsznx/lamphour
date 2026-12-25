@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Quiet, Screen } from "@/components/ui";
 import { copy } from "@/content/copy";
 import { number } from "@/lib/format";
-import { CHECKS, MEASURED_RUN, READING } from "@/lib/evidence-data";
+import { CHECKS, READING } from "@/lib/evidence-data";
 
 export const metadata: Metadata = { title: `${copy.evidence.title} | ${copy.brand.name}` };
 
@@ -64,36 +64,6 @@ function Reading(): ReactNode {
       <Quiet className="mt-3 text-sm">
         {copy.evidence.commit}: <CommitLink commit={r.commit} />
       </Quiet>
-    </>
-  );
-}
-
-function MeasuredRun(): ReactNode {
-  const t = copy.evidence.run;
-  if (MEASURED_RUN.status === "pending") return <Quiet>{t.pending}</Quiet>;
-  const r = MEASURED_RUN;
-  const difference = Math.round(r.measuredMinutes - r.predicted.likely);
-  const inside = r.measuredMinutes >= r.predicted.early && r.measuredMinutes <= r.predicted.late;
-  return (
-    <>
-      <p className="mb-4 border-l-2 border-ink pl-3">{t.label}</p>
-      <dl className="grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-4 gap-y-2">
-        <dt className="text-quiet">{t.system}</dt>
-        <dd>{r.system}</dd>
-        <dt className="text-quiet">{t.load}</dt>
-        <dd>{r.load}</dd>
-        <dt className="text-quiet">{t.predicted}</dt>
-        <dd className="tabular-nums">{t.range(number(Math.round(r.predicted.early)), number(Math.round(r.predicted.likely)), number(Math.round(r.predicted.late)))}</dd>
-        <dt className="text-quiet">{t.predictedAt}</dt>
-        <dd>
-          <CommitLink commit={r.predictionCommit} />
-        </dd>
-        <dt className="text-quiet">{t.measured}</dt>
-        <dd className="text-2xl tabular-nums">{t.afterStart(number(Math.round(r.measuredMinutes)))}</dd>
-        <dt className="text-quiet">{t.difference}</dt>
-        <dd className={`text-2xl tabular-nums ${inside ? "" : "text-fail"}`}>{t.minutes(`${difference > 0 ? "+" : ""}${difference}`)}</dd>
-      </dl>
-      <p className={`mt-3 ${inside ? "" : "text-fail"}`}>{inside ? t.inside : t.miss}</p>
     </>
   );
 }
@@ -176,10 +146,6 @@ export default function Page() {
       <section className="mt-10">
         <h2 className="mb-4 text-2xl font-semibold">{copy.evidence.reading.title}</h2>
         <Reading />
-      </section>
-      <section className="mt-12">
-        <h2 className="mb-4 text-2xl font-semibold">{copy.evidence.run.title}</h2>
-        <MeasuredRun />
       </section>
       <section className="mt-12">
         <h2 className="mb-4 text-2xl font-semibold">{copy.evidence.primarySource.title}</h2>
