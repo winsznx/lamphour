@@ -46,6 +46,7 @@ export const copy = {
       label: "Morning",
       claim: (count: string, time: string) => `Switch off ${count} things and you reach ${time}.`,
       line: (count: string) => `It tells you which ${count}, and when.`,
+      off: (name: string) => `${name.charAt(0).toUpperCase()}${name.slice(1)} off`,
     },
     fridge: {
       label: "The fridge",
@@ -61,11 +62,12 @@ export const copy = {
       label: "Tired batteries",
       claim: (percent: string) => `What if the battery holds ${percent}% of its label?`,
       line: "Slide it and watch the night change.",
+      lightsOut: (time: string) => `Lights out at ${time}`,
     },
     checked: {
       label: "Checked",
       claim: "Checked against a measured run in Lagos.",
-      claimBeforeRun: "Checked against published data sheets.",
+      claimBeforeRun: "Checked against published sources.",
       line: "Reading accuracy and every miss are published.",
       startAudit: "Start your audit",
     },
