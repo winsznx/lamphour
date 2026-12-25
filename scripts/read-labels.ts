@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { readLabel } from "../lib/claude";
+import { readLabel } from "../lib/reader";
 import { MODELS, type ModelId } from "../lib/models";
 import { LABEL_NUMBER_FIELDS, type LabelRead } from "../lib/schemas";
 import { PHOTO_PATTERN, preparePhoto } from "./photo";
@@ -11,8 +11,8 @@ import { PHOTO_PATTERN, preparePhoto } from "./photo";
  * Reads every label photo in a folder on each model and scores it against truth.json, written by hand
  * before the model sees a photo.
  *
- *   pnpm tsx scripts/read-labels.ts <folder> [--models opus,sonnet,haiku] [--out results.json]
- *   pnpm tsx scripts/read-labels.ts <folder> --models haiku --evidence   writes data/evidence/reading.json
+ *   pnpm tsx scripts/read-labels.ts <folder> [--models full,mini] [--out results.json]
+ *   pnpm tsx scripts/read-labels.ts <folder> --models mini --evidence   writes data/evidence/reading.json
  */
 
 const truthSchema = z.record(
@@ -72,7 +72,7 @@ function score(photo: string, truth: Truth, read: LabelRead | null): { printed: 
 
 const folder = process.argv[2];
 if (!folder) {
-  console.error("Usage: pnpm tsx scripts/read-labels.ts <folder> [--models opus,sonnet,haiku] [--out file] [--evidence]");
+  console.error("Usage: pnpm tsx scripts/read-labels.ts <folder> [--models full,mini] [--out file] [--evidence]");
   process.exit(1);
 }
 const truth = truthSchema.parse(JSON.parse(await readFile(join(folder, "truth.json"), "utf8")));
@@ -85,7 +85,7 @@ if (missingTruth.length > 0) {
 function isModelKey(key: string): key is keyof typeof MODELS {
   return key in MODELS;
 }
-const models: ModelId[] = (arg("--models") ?? "opus,sonnet,haiku").split(",").map((k) => {
+const models: ModelId[] = (arg("--models") ?? "full,mini").split(",").map((k) => {
   if (!isModelKey(k)) throw new Error(`unknown model ${k}, use opus, sonnet or haiku`);
   return MODELS[k];
 });

@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { extname, join } from "node:path";
-import { readQuote, type QuoteInput } from "../lib/claude";
+import { readQuote, type QuoteInput } from "../lib/reader";
 import { MODELS } from "../lib/models";
 import { PHOTO_PATTERN, preparePhoto } from "./photo";
 
@@ -30,7 +30,7 @@ for (const file of (await readdir(folder)).sort()) {
     input = { kind: "text", text: await readFile(path, "utf8") };
   } else continue;
   const started = Date.now();
-  const result = await readQuote(input, MODELS.opus);
+  const result = await readQuote(input, MODELS.full);
   results[file] = { ms: Date.now() - started, result };
   console.log(`${file}: ${result.kind} in ${Date.now() - started} ms`);
 }

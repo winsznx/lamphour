@@ -1,6 +1,6 @@
 import { del, get } from "@vercel/blob";
 import { NextResponse, type NextRequest } from "next/server";
-import { readQuote, type QuoteInput } from "@/lib/claude";
+import { readQuote, type QuoteInput } from "@/lib/reader";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
 import { quoteRequestSchema, type QuoteResult } from "@/lib/schemas";
 

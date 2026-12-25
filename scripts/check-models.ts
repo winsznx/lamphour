@@ -1,4 +1,4 @@
-import { ALL_MODELS, ping } from "../lib/claude";
+import { ALL_MODELS, ping } from "../lib/reader";
 
 for (const model of ALL_MODELS) {
   const started = Date.now();

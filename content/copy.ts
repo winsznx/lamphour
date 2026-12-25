@@ -642,22 +642,22 @@ export const copy = {
   privacy: {
     title: "Privacy",
     rows: [
-      { name: "Sent to the model", value: "Your photos and quote text, to Anthropic's Claude API, to be read." },
+      { name: "Sent to the model", value: "Your photos and quote text, to the OpenAI API, to be read. OpenAI doesn't train on them." },
       {
         name: "Stored on Lamphour's servers",
         value: "Nothing from your audit. A large PDF passes through temporary storage and is deleted once read.",
       },
       {
-        name: "Kept by Anthropic",
-        value: "Anthropic deletes API inputs and outputs within 30 days, unless its usage policy or the law needs them kept longer.",
+        name: "Kept by OpenAI",
+        value: "Lamphour asks OpenAI not to store its replies. OpenAI keeps abuse monitoring logs for up to 30 days.",
       },
       { name: "On your phone", value: "Your audit." },
       { name: "Never", value: "Accounts, tracking, sharing quotes, contacting an installer." },
     ],
     delete: "Delete everything on this device",
     deleted: "Done. Nothing is left here.",
-    retention: "Anthropic's retention terms",
-    retentionUrl: "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+    retention: "OpenAI's data terms",
+    retentionUrl: "https://developers.openai.com/api/docs/guides/your-data",
     deleting: "Deleting",
     deleteFailed: "This browser wouldn't delete its storage. Clear this site's data in the browser settings.",
   },
@@ -668,7 +668,7 @@ export const copy = {
       title: "The pipeline",
       lines: [
         "The browser shrinks each photo to at most 2,000 pixels on its long edge and keeps that copy on the device for the crops.",
-        "The photo goes to /api/read/label, which asks Claude for every number printed on the rating label, with the exact text and the box it came from.",
+        "The photo goes to /api/read/label, which asks an OpenAI model for every number printed on the rating label, with the exact text and the box it came from.",
         "Code then drops any value that doesn't appear in the text the model quoted as printed, and keeps each box inside the photo. A value that can't be traced to printed text is never shown.",
         "You confirm or correct each number on the review screen. Only confirmed, corrected or typed numbers reach the engine.",
         "The engine, plain TypeScript with no model in it, works out the night, the surge check, the switch-off plan and the refill.",
@@ -698,7 +698,7 @@ export const copy = {
       title: "Local setup",
       lines: [
         "Node 24 and pnpm 10.",
-        "pnpm install, then copy .env.example to .env.local and set ANTHROPIC_API_KEY. BLOB_READ_WRITE_TOKEN is only needed for PDFs over 3 MB.",
+        "pnpm install, then copy .env.example to .env.local and set OPENAI_API_KEY. BLOB_READ_WRITE_TOKEN is only needed for PDFs over 3 MB.",
         "pnpm dev starts the site on port 3000. The sample flat works without a key.",
         "pnpm test runs the engine, extraction and copy tests. pnpm test:e2e runs the browser tests.",
       ],

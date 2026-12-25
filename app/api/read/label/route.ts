@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { readLabel } from "@/lib/claude";
+import { readLabel } from "@/lib/reader";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
 import { labelRequestSchema, type LabelResult } from "@/lib/schemas";
 

@@ -22,10 +22,10 @@
     "gate:quotes": "tsx --env-file-if-exists=.env.local scripts/read-quotes.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.25.0",
     "@vercel/blob": "3.0.1",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
+    "openai": "7.82.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"

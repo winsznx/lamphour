@@ -14,15 +14,15 @@ Live: https://lamphour-ivory.vercel.app
 | Technical Execution and Complexity, Technical Implementation | A pure TypeScript engine with unit tests, typed vision extraction with printed-text checks, NASA POWER hourly sun data, ranking of unknowns by how far they move the cutoff, CI on every push | `/how`, `/evidence` | `engine/`, `lib/extraction.ts`, `lib/nasa-power.ts`, `.github/workflows/ci.yml` |
 | Design and User Experience, User Experience and Presentation | One-handed phone flow for use in the dark: primary actions in the bottom third, 48 px targets, a day face for printing, every empty and error state written | `/audit`, `/night`, `/schedule` | `components/`, `e2e/one-hand.spec.ts` |
 | Presentation and Impact, Real World Impact | A schedule the household can print or send on WhatsApp, checked against a published battery data sheet and a measured run | `/schedule`, `/evidence` | `components/schedule/`, `scripts/run-evidence.ts` |
-| AI Integration and Responsible Use | The model only reads. Every number carries its source and a confirm step, and accuracy is measured with every miss listed | `/review`, `/evidence`, `/privacy` | `lib/claude.ts`, `lib/extraction.ts`, `lib/audit.ts` |
+| AI Integration and Responsible Use | The model only reads. Every number carries its source and a confirm step, and accuracy is measured with every miss listed | `/review`, `/evidence`, `/privacy` | `lib/reader.ts`, `lib/extraction.ts`, `lib/audit.ts` |
 
 ## How the AI is used
 
-Claude reads two things: the rating label on each appliance and the installer's quote, as a photo, a PDF or pasted text. Each call uses structured outputs with a zod schema, so the reply is typed. For every number the model returns the characters exactly as printed and where they sit: a box on the photo, a page of the PDF or a span of the text.
+An OpenAI model reads two things: the rating label on each appliance and the installer's quote, as a photo, a PDF or pasted text. Each call uses structured outputs with a zod schema, so the reply is typed. For every number the model returns the characters exactly as printed and where they sit: a box on the photo, a page of the PDF or a span of the text.
 
 Code then checks each value against the printed text the model quoted and drops anything that isn't there. A field the label doesn't print stays empty and is listed as not on the label. On `/review` the person sees each number next to its crop, page or highlighted text, and confirms or corrects it. Only confirmed, corrected or typed numbers reach the engine (`toEngineAppliance` and `toSystemQuote` in `lib/audit.ts`).
 
-Labels and quotes both go to `claude-opus-5-6` for now, with server-side refusal fallback on. Once the ten-label run picks a faster label model, any label it marks unsure is read again by Opus (`lib/models.ts`).
+Labels and quotes both go to `gpt-5.5` through the Responses API, with `store: false`. Once the ten-label run picks a faster label model, any label it marks unsure is read again by `gpt-5.5` (`lib/models.ts`).
 
 The engine is plain TypeScript with no model call in it. It works out the charge every 15 minutes, the cutoff and its range, the starting surge of every motor, the fewest switch-offs that reach morning, and which unknown would move the cutoff most. No model produces a runtime, a verdict or a recommendation.
 
@@ -50,7 +50,7 @@ pnpm evidence     # reruns the checks into data/evidence/checks.json
 pnpm test:e2e     # browser tests against a production build
 ```
 
-In `.env.local`, set `ANTHROPIC_API_KEY` to read labels and quotes. Instead of a key you can sign in with `ant auth login` (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart). `BLOB_READ_WRITE_TOKEN` is only needed for PDFs over 3 MB. The sample flat at `/flat/demo` works with neither.
+In `.env.local`, set `OPENAI_API_KEY` to read labels and quotes. `BLOB_READ_WRITE_TOKEN` is only needed for PDFs over 3 MB. The sample flat at `/flat/demo` works with neither.
 
 ## Credits
 
@@ -58,7 +58,7 @@ In `.env.local`, set `ANTHROPIC_API_KEY` to read labels and quotes. Instead of a
 - Sun position: Reda and Andreas, Solar Position Algorithm for Solar Radiation Applications, NREL/TP-560-34302.
 - Panel model and losses: Dobos, PVWatts Version 5 Manual, NREL/TP-6A20-62641.
 - Battery data: Trojan Battery Company, T-105 data sheet, and the Power-Sonic PSL-FP-IFR18650EC LiFePO4 data sheet.
-- Models: Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5 by Anthropic, used through the Claude API under Anthropic's Commercial Terms.
+- Models: GPT-5.5 by OpenAI, used through the OpenAI API under OpenAI's Services Agreement.
 - Archivo typeface by Omnibus-Type, SIL Open Font License 1.1.
 - Lucide icons, ISC.
 
@@ -66,7 +66,7 @@ In `.env.local`, set `ANTHROPIC_API_KEY` to read labels and quotes. Instead of a
 |---|---|---|
 | next | 16.5.3 | MIT |
 | react, react-dom | 19.3.1 | MIT |
-| @anthropic-ai/sdk | 1.25.0 | Apache-2.0 |
+| openai | 7.82.1 | Apache-2.0 |
 | zod | 4.6.7 | MIT |
 | tailwindcss, @tailwindcss/postcss | 4.3.5 | MIT |
 | lucide-react | 1.96.0 | ISC |
