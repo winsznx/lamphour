@@ -10,7 +10,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const initialTab = tab === "review" || tab === "compare" ? tab : "night";
   return (
     <Screen>
-      <DemoFlat month={new Date().getMonth() + 1} initialTab={initialTab} />
+      <DemoFlat key={initialTab} month={new Date().getMonth() + 1} initialTab={initialTab} />
     </Screen>
   );
 }

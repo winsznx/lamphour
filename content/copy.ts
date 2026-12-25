@@ -458,6 +458,13 @@ export const copy = {
     limit: "Three at a time. Remove one to add another.",
     notRefilled: (percent: string) => `Reaches ${percent}%`,
     unknown: "Not known",
+    remove: (n: number) => `Remove quote ${n}`,
+    swipe: "Swipe to see each quote.",
+    noBattery: "No battery confirmed",
+    morningYes: "Yes",
+    morningNo: "No",
+    lastsTillMorning: "Lasts till morning",
+    chargerHours: (hours: string) => `${hours} h on the charger`,
   },
 
   schedule: {
