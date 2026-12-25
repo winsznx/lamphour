@@ -7,12 +7,12 @@ import type { SunData } from "./nasa-power";
 import { labelResultSchema, quoteResultSchema, type LabelResult, type QuoteRequest, type QuoteResult } from "./schemas";
 import { savePhoto } from "./storage";
 import type { Place, ReadFailure } from "./audit";
+import { MAX_QUOTE_PDF_BYTES, QUOTE_UPLOAD_PREFIX } from "./blob";
 
 export type { ReadFailure };
 
 /** PDFs above this go through temporary Blob storage, below it straight in the request. */
 const DIRECT_PDF_BYTES = 3 * 1024 * 1024;
-const MAX_PDF_BYTES = 30 * 1024 * 1024;
 
 
 async function post<T>(url: string, body: unknown, parse: (json: unknown) => T | null): Promise<T | { kind: "error"; error: ReadFailure }> {
@@ -88,10 +88,10 @@ export function readQuoteRequest(request: QuoteRequest): Promise<QuoteResult | {
 }
 
 export async function quotePdfRequest(file: File): Promise<QuoteRequest | { kind: "error"; error: ReadFailure }> {
-  if (file.size > MAX_PDF_BYTES) return { kind: "error", error: "too-large" };
+  if (file.size > MAX_QUOTE_PDF_BYTES) return { kind: "error", error: "too-large" };
   if (file.size <= DIRECT_PDF_BYTES) return { kind: "pdf", data: await fileToBase64(file) };
   try {
-    const blob = await upload(`quotes/${file.name.replace(/[^\w.-]/g, "_") || "quote.pdf"}`, file, {
+    const blob = await upload(`${QUOTE_UPLOAD_PREFIX}quote.pdf`, file, {
       access: "private",
       handleUploadUrl: "/api/blob/token",
       contentType: "application/pdf",
