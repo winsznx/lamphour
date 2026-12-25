@@ -45,6 +45,11 @@ function Thumbnail({ photoId }: { photoId: string | null }): ReactNode {
   return <span className="block size-16 shrink-0 rounded-sm bg-cover bg-center" style={{ backgroundImage: `url(${photo.src})` }} aria-hidden />;
 }
 
+function withSource(value: string, confirmed: boolean): string {
+  const line = copy.audit.appliances.watts(value);
+  return confirmed ? line : `${line}, ${copy.audit.appliances.toConfirm}`;
+}
+
 function ApplianceCard({ appliance, overrides, onChange }: { appliance: AuditAppliance; overrides: Audit["overrides"]; onChange: AuditChange }): ReactNode {
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState("");
@@ -57,9 +62,12 @@ function ApplianceCard({ appliance, overrides, onChange }: { appliance: AuditApp
     appliance.typedWatts !== null
       ? copy.audit.appliances.watts(watts(appliance.typedWatts))
       : appliance.read?.watts
-        ? copy.audit.appliances.watts(watts(appliance.read.watts.value))
+        ? withSource(watts(appliance.read.watts.value), appliance.review.watts !== undefined)
         : status === "read" && engine.watts === null && appliance.read?.volts && appliance.read.amps
-          ? copy.audit.appliances.watts(watts(applianceWatts({ ...engine, volts: appliance.read.volts.value, amps: appliance.read.amps.value }, "likely", overrides)))
+          ? withSource(
+              watts(applianceWatts({ ...engine, volts: appliance.read.volts.value, amps: appliance.read.amps.value }, "likely", overrides)),
+              appliance.review.volts !== undefined && appliance.review.amps !== undefined,
+            )
           : status === "manual"
             ? `${copy.audit.appliances.watts(watts(TYPICAL_WATTS[appliance.type].likely))}, ${copy.audit.appliances.typical}`
             : null;

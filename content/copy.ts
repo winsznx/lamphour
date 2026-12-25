@@ -115,6 +115,7 @@ export const copy = {
       reading: "Reading the label",
       addByHand: "Add by hand",
       typical: "typical, not from your label",
+      toConfirm: "read from the label, you confirm it next",
       empty: "No appliances yet. Start with the fridge.",
       unreadable: "Couldn't read this one. Retake it closer, or type the numbers.",
       noLabel: "This photo doesn't show a rating label. Turn the appliance around and photograph the sticker.",
