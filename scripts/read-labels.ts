@@ -1,10 +1,9 @@
-import { execFileSync } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { readLabel } from "../lib/reader";
 import { MODELS, type ModelId } from "../lib/models";
-import { LABEL_NUMBER_FIELDS, type LabelRead } from "../lib/schemas";
+import { labelTruthSchema, scoreLabel, type Miss } from "../lib/reading-score";
 import { PHOTO_PATTERN, preparePhoto } from "./photo";
 
 /**
@@ -12,67 +11,20 @@ import { PHOTO_PATTERN, preparePhoto } from "./photo";
  * before the model sees a photo.
  *
  *   pnpm tsx scripts/read-labels.ts <folder> [--models full,mini] [--out results.json]
- *   pnpm tsx scripts/read-labels.ts <folder> --models mini --evidence   writes data/evidence/reading.json
+ *
+ * This compares models locally. The published numbers come from `pnpm evidence --labels`, which reads on the live site.
  */
 
-const truthSchema = z.record(
-  z.string(),
-  z.object({
-    watts: z.number().nullable(),
-    volts: z.number().nullable(),
-    amps: z.number().nullable(),
-    hertz: z.number().nullable(),
-    powerFactor: z.number().nullable(),
-    isInverterCompressor: z.boolean().nullable(),
-  }),
-);
-type Truth = z.infer<typeof truthSchema>[string];
-const FIELDS = [...LABEL_NUMBER_FIELDS, "isInverterCompressor"] as const;
-type Field = (typeof FIELDS)[number];
-
-interface Miss {
-  photo: string;
-  field: Field;
-  printed: string;
-  read: string | null;
-  box: [number, number, number, number] | null;
-}
+const truthSchema = z.record(z.string(), labelTruthSchema);
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
-function same(a: number | boolean, b: number | boolean): boolean {
-  return typeof a === "number" && typeof b === "number" ? Math.abs(a - b) < 1e-9 : a === b;
-}
-
-function score(photo: string, truth: Truth, read: LabelRead | null): { printed: number; exact: number; invented: number; misses: Miss[] } {
-  let printed = 0;
-  let exact = 0;
-  let invented = 0;
-  const misses: Miss[] = [];
-  for (const field of FIELDS) {
-    const expected = truth[field];
-    const got = read?.[field] ?? null;
-    const box = got && got.source.kind === "image" ? got.source.box : null;
-    if (expected === null) {
-      if (got !== null) {
-        invented++;
-        misses.push({ photo, field, printed: "not printed", read: String(got.value), box });
-      }
-      continue;
-    }
-    printed++;
-    if (got !== null && same(got.value, expected)) exact++;
-    else misses.push({ photo, field, printed: String(expected), read: got ? String(got.value) : null, box });
-  }
-  return { printed, exact, invented, misses };
-}
-
 const folder = process.argv[2];
 if (!folder) {
-  console.error("Usage: pnpm tsx scripts/read-labels.ts <folder> [--models full,mini] [--out file] [--evidence]");
+  console.error("Usage: pnpm tsx scripts/read-labels.ts <folder> [--models full,mini] [--out file]");
   process.exit(1);
 }
 const truth = truthSchema.parse(JSON.parse(await readFile(join(folder, "truth.json"), "utf8")));
@@ -117,7 +69,7 @@ for (const model of models) {
     const entry = truth[photo];
     if (!entry) continue;
     const read = result.kind === "label" ? result.label : null;
-    const s = score(photo, entry, read);
+    const s = scoreLabel(photo, entry, read);
     printed += s.printed;
     exact += s.exact;
     invented += s.invented;
@@ -134,24 +86,3 @@ for (const model of models) {
 
 const out = arg("--out");
 if (out) await writeFile(out, JSON.stringify(Object.fromEntries(results), null, 2) + "\n");
-
-if (process.argv.includes("--evidence")) {
-  const model = models[0];
-  const r = model ? results.get(model) : undefined;
-  if (!model || !r) throw new Error("no model result");
-  const commit = execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim();
-  const evidence = {
-    status: "done",
-    commit,
-    photos: r.photos,
-    source: arg("--source") ?? "Phone photos of appliance rating labels in Lagos homes",
-    method: "Each photo resized as the site does, read once on the model below, and compared field by field with values written by hand before any photo was read.",
-    model,
-    fieldsPrinted: r.printed,
-    fieldsExact: r.exact,
-    invented: r.invented,
-    misses: r.misses.map((m) => ({ photo: m.photo, field: m.field, printed: m.printed, read: m.read, crop: null })),
-  };
-  await writeFile("data/evidence/reading.json", JSON.stringify(evidence, null, 2) + "\n");
-  console.log(`Wrote data/evidence/reading.json for ${model} at commit ${commit}`);
-}
