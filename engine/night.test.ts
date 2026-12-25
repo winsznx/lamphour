@@ -139,6 +139,14 @@ describe("5.4 battery draw and usable energy", () => {
     const tired = night(flat({ health: 0.7 })).runs.likely.usableWh;
     expect(tired / full).toBeCloseTo(0.7, 9);
   });
+
+  it("scales usable energy with the room temperature factor", () => {
+    // #given the same flat at full temperature capacity and at 95%
+    const warm = night(flat({ overrides: { temperatureFactor: 1 } })).runs.likely.usableWh;
+    const cool = night(flat({ overrides: { temperatureFactor: 0.95 } })).runs.likely.usableWh;
+    // #then usable energy falls by the same share
+    expect(cool / warm).toBeCloseTo(0.95, 9);
+  });
 });
 
 describe("5.4 rate factor", () => {
@@ -305,6 +313,15 @@ describe("5.4 refill", () => {
     const early = refillDay(input, sunny, "early")?.fullAtMinute ?? Infinity;
     const late = refillDay(input, sunny, "late")?.fullAtMinute ?? Infinity;
     expect(early).toBeGreaterThan(late);
+  });
+
+  it("stores 80% of the charge on lead-acid and 95% on lithium", () => {
+    // #given the same empty bank and charger, with the same depth of discharge
+    const same = { depthOfDischarge: 0.5, temperatureFactor: 1 };
+    const lead = chargerHours({ system: flatQuote, health: 1, startCharge: 0, startHour: 6 }, same);
+    const lithium = chargerHours({ system: { ...flatQuote, batteryChemistry: "lifepo4" }, health: 1, startCharge: 0, startHour: 6 }, same);
+    // #then lithium fills faster by 0.95 / 0.80
+    expect((lead ?? 0) / (lithium ?? 1)).toBeCloseTo(0.95 / 0.8, 9);
   });
 
   it("has no refill without panels", () => {
