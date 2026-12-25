@@ -20,8 +20,9 @@ export function Timeline({ result, nameOf, compact = false }: TimelineProps): Re
         const startsBeforeCutoff = cutoff !== null && cutoff >= row.startMinute && cutoff < row.startMinute + 60;
         const cutoffAt = startsBeforeCutoff && cutoff !== null ? (cutoff - row.startMinute) / 60 : null;
         const dark = row.afterCutoff && cutoffAt === null;
+        const wentOff = list(row.switchedOff.map(nameOf));
         const label = dark
-          ? copy.night.hourRowDark(clock(row.startMinute))
+          ? copy.night.hourRowDark(clock(row.startMinute), wentOff)
           : copy.night.hourRow(clock(row.startMinute), percent(low), percent(row.charge.likely), percent(high), watts(row.acWatts));
         return (
           <li
@@ -40,13 +41,13 @@ export function Timeline({ result, nameOf, compact = false }: TimelineProps): Re
             </span>
             <span className="text-right text-sm tabular-nums text-quiet">{dark ? "" : copy.night.watts(watts(row.acWatts))}</span>
             {cutoffAt !== null && cutoff !== null ? (
-              <span className="pointer-events-none absolute inset-x-0 flex items-center gap-2" style={{ top: `${cutoffAt * 100}%` }} aria-hidden>
+              <span className="pointer-events-none absolute left-0 right-[5.25rem] flex items-center gap-2" style={{ top: `${cutoffAt * 100}%` }} aria-hidden>
                 <span className="h-0.5 flex-1 bg-cutoff" />
                 <span className="bg-face pl-1 text-sm font-semibold text-cutoff tabular-nums">{roundedClock(cutoff)}</span>
               </span>
             ) : null}
-            {!compact && row.switchedOff.length > 0 && !dark ? (
-              <span className="col-span-3 col-start-2 -mt-1 text-sm text-quiet">{copy.night.went(list(row.switchedOff.map(nameOf)))}</span>
+            {!compact && row.switchedOff.length > 0 ? (
+              <span className="col-span-3 col-start-2 -mt-1 text-sm text-quiet">{copy.night.went(wentOff)}</span>
             ) : null}
           </li>
         );

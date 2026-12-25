@@ -36,6 +36,13 @@ describe("the night screen's states", () => {
     expect(render(withQuote("quote-a"))).toMatch(/Lights out at \d\d:\d\d As early as/);
   });
 
+  it("lists what went off on the dark rows after the cutoff", () => {
+    // #given quote C, which runs out before 06:00
+    // #when the night renders
+    // #then the dark hours after the cutoff say what went off
+    expect(renderHtml(withQuote("quote-c"))).toMatch(/aria-label="05:00: dark, [^"]+ off"/);
+  });
+
   it("shows reaching morning in green when it lasts", () => {
     // #given the sample flat on quote B, which lasts
     const html = renderHtml(withQuote("quote-b"));

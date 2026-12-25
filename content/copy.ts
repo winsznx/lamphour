@@ -350,7 +350,7 @@ export const copy = {
     timeline: "Battery charge for every hour the grid is off",
     hourRow: (hour: string, low: string, likely: string, high: string, watts: string) =>
       `${hour}: ${likely}% left, between ${low}% and ${high}%, ${watts} W running`,
-    hourRowDark: (hour: string) => `${hour}: dark`,
+    hourRowDark: (hour: string, wentOff: string) => (wentOff ? `${hour}: dark, ${wentOff} off` : `${hour}: dark`),
     noBattery: "Confirm the battery on the quote, and your night appears here.",
     noQuote: "Add a quote, and your night appears here.",
     addQuote: "Add the quote",
