@@ -86,7 +86,7 @@ function isModelKey(key: string): key is keyof typeof MODELS {
   return key in MODELS;
 }
 const models: ModelId[] = (arg("--models") ?? "full,mini").split(",").map((k) => {
-  if (!isModelKey(k)) throw new Error(`unknown model ${k}, use opus, sonnet or haiku`);
+  if (!isModelKey(k)) throw new Error(`unknown model ${k}, use full or mini`);
   return MODELS[k];
 });
 
